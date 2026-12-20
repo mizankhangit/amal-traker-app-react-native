@@ -23,7 +23,16 @@ export default function RootLayout() {
             headerShown: false,
             contentStyle: { backgroundColor: NAV_THEME[mode].colors.background },
           }}
-        />
+        >
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen
+            name="amal-modal"
+            options={{
+              presentation: 'modal',
+              animation: 'slide_from_bottom',
+            }}
+          />
+        </Stack>
         <PortalHost />
       </ThemeProvider>
     </GestureHandlerRootView>

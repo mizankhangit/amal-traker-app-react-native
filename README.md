@@ -6,7 +6,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 - **Bilingual** — Bangla (`bn`) and English (`en`) support (planned in Step 4).
 - **Step-by-step & AI-native** — documented so both human developers and any AI coding agent can pick up work cleanly.
 
-> **Current Status:** Step 2 of 12 complete (NativeWind v4, Light/Dark design tokens, layout primitives, and initial React Native Reusables components). Next: **Step 3 — Navigation Skeleton (Bottom Tabs + Modal)**. See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Current Status:** Step 3 of 12 complete (Bottom Tab navigation for Today, Tasbih, Stats, Settings + `amal-modal` route). Next: **Step 4 — Multi-language Support (Bangla & English + Font)**. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ---
 

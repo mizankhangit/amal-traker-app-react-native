@@ -9,6 +9,7 @@ export interface ThemePalette {
   primary: string;
   primaryForeground: string;
   secondary: string;
+  secondaryForeground: string;
   muted: string;
   mutedForeground: string;
   accent: string;
@@ -34,6 +35,7 @@ export const THEME_COLORS: Record<ThemeMode, ThemePalette> = {
     primary: 'hsl(152, 69%, 19%)',
     primaryForeground: 'hsl(0, 0%, 100%)',
     secondary: 'hsl(42, 20%, 92%)',
+    secondaryForeground: 'hsl(161, 42%, 12%)',
     muted: 'hsl(42, 20%, 92%)',
     mutedForeground: 'hsl(160, 8%, 39%)',
     accent: 'hsl(154, 39%, 93%)',
@@ -53,6 +55,7 @@ export const THEME_COLORS: Record<ThemeMode, ThemePalette> = {
     primary: 'hsl(153, 53%, 43%)',
     primaryForeground: 'hsl(157, 48%, 5%)',
     secondary: 'hsl(159, 25%, 14%)',
+    secondaryForeground: 'hsl(150, 31%, 95%)',
     muted: 'hsl(159, 25%, 14%)',
     mutedForeground: 'hsl(155, 12%, 64%)',
     accent: 'hsl(157, 36%, 17%)',
@@ -115,6 +118,15 @@ export const SPACING = {
   section: 24,
   card: 16,
   rowGap: 12,
+} as const;
+
+export const LAYOUT = {
+  tabBarContentHeight: 60,
+  tabBarPaddingTop: 8,
+  tabBarMinPaddingBottom: 10,
+  tabBarLabelSize: 12,
+  tabBarLabelMarginTop: 2,
+  tabBarBorderWidth: 1,
 } as const;
 
 export const MOTION = {

@@ -6,8 +6,8 @@ Amal Tracker is broken into **12 small, understandable steps**. Complete **one s
 | :--- | :--- | :--- |
 | 1 | Project Setup & Folder Structure | ✅ Done |
 | 2 | NativeWind, Theme & React Native Reusables Setup | ✅ Done |
-| 3 | Navigation Skeleton (Bottom Tabs + Modal) | ⏳ Next |
-| 4 | Multi-language Support (Bangla & English + Font) | Planned |
+| 3 | Navigation Skeleton (Bottom Tabs + Modal) | ✅ Done |
+| 4 | Multi-language Support (Bangla & English + Font) | ⏳ Next |
 | 5 | Local Database & State Layer (SQLite + AsyncStorage + Zustand) | Planned |
 | 6 | Offline Prayer Times & Hijri Date Utility | Planned |
 | 7 | Daily Salah Tracker (5 Fard + Optional Nafl) | Planned |
