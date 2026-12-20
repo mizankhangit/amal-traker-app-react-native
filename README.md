@@ -1,56 +1,114 @@
-# Welcome to your Expo app 👋
+# Amal Tracker (`আমল ট্র্যাকার`)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An offline-first, privacy-focused **Islamic Amal Tracker** mobile application built with **Expo (React Native + TypeScript)**.
 
-## Get started
+- **Zero backend** — all data is stored locally on the device (`expo-sqlite` + `AsyncStorage` planned in Step 5).
+- **Bilingual** — Bangla (`bn`) and English (`en`) support (planned in Step 4).
+- **Step-by-step & AI-native** — documented so both human developers and any AI coding agent can pick up work cleanly.
 
-1. Install dependencies
+> **Current Status:** Step 1 of 12 complete (clean Expo SDK 58 project & folder structure). Next: **Step 2 — NativeWind, Theme & React Native Reusables Setup**. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## Planned Core Features (MVP)
 
-   ```bash
-   npx expo start
-   ```
+- **Daily Salah Tracker** — 5 obligatory prayers (`Jamat` / `Performed` / `Qaza` / `Missed`) + optional Sunnah/Nafl prayers
+- **Daily Amal Checklist** — default worship items + custom checkbox or counter-goal habits (CRUD)
+- **Digital Tasbih Counter** — progress ring, haptics, animations, targets, custom zikr, daily totals
+- **Dashboard, Streaks & Stats** — completion percentage, streak tracking, calendar heatmap, weekly/monthly charts
+- **Offline Prayer Times & Hijri Date** — local calculation via `adhan` + adjustable Hijri offset (±1/±2 days)
+- **Local Reminders** — offline notifications for prayer times and daily amal
+- **JSON Backup & Restore** — export/import local data with Zod validation
+- **Settings** — Bangla/English toggle, Light/Dark mode, city/calculation method, optional biometric app lock
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech Stack
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Layer | Technology | Status |
+| :--- | :--- | :--- |
+| Framework | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6 (`strict`) | Installed |
+| Navigation | Expo Router 58 (`src/app/`) | Installed |
+| Linting | ESLint 9 + `eslint-config-expo` | Installed |
+| Styling & UI | NativeWind + React Native Reusables + `lucide-react-native` | Planned (Step 2) |
+| i18n | `i18next` + `react-i18next` + `expo-localization` + Bangla font | Planned (Step 4) |
+| Local Data | `expo-sqlite` + `AsyncStorage` + `zustand` | Planned (Step 5) |
+| Prayer & Date | `adhan` + `date-fns` | Planned (Step 6) |
+| Forms & Validation | `react-hook-form` + `zod` | Planned (Step 8) |
+| Tasbih & Charts | `expo-haptics`, `react-native-svg`, charting lib | Planned (Steps 9–10) |
+| Notifications | `expo-notifications` | Planned (Step 11) |
+| Backup & Lock | `expo-file-system`, `expo-sharing`, `expo-document-picker`, optional `expo-local-authentication` | Planned (Step 12) |
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## Project Structure
 
-```bash
-npm run reset-project
+```text
+amal-traker/
+├── AGENTS.md                  # Single source of truth for all AI agents
+├── CLAUDE.md                  # Pointer to AGENTS.md for Claude Code
+├── .github/
+│   └── copilot-instructions.md # Pointer to AGENTS.md for GitHub Copilot
+├── app.json                   # Expo app config
+├── package.json               # Dependencies and scripts
+├── tsconfig.json              # Strict TypeScript config (@/* -> src/*)
+├── assets/                    # App icons and splash images
+├── docs/                      # Architecture, schema, roadmap, progress, ADRs
+└── src/
+    ├── app/                   # Expo Router screens & layouts only
+    │   ├── _layout.tsx        # Root layout
+    │   └── index.tsx          # Temporary Step 1 welcome screen
+    ├── components/ui/         # Reusable UI primitives (Step 2)
+    ├── constants/             # App constants & defaults
+    ├── db/                    # SQLite schema & queries (Step 5)
+    ├── i18n/                  # Bangla & English translations (Step 4)
+    ├── lib/                   # Pure utilities (Step 6+)
+    ├── store/                 # Zustand stores (Step 5)
+    └── types/                 # TypeScript types & Zod schemas
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## Quick Start
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+# 1. Install dependencies
+npm install
 
-## Learn more
+# 2. Start Expo development server
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Open the app using **Expo Go** (scan the QR code), an **Android Emulator** (`a`), or an **iOS Simulator** (`i`).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Useful Commands
 
-## Join the community
+```bash
+npx expo start              # Start dev server
+npx expo install <package>  # Always use for SDK-compatible package versions
+npm run typecheck           # Run TypeScript check (tsc --noEmit)
+npm run lint                # Run ESLint (expo lint)
+npm run verify              # Run typecheck + lint together
+npx expo-doctor             # Diagnose Expo config/dependency issues
+```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Documentation
+
+| Document | Description |
+| :--- | :--- |
+| [AGENTS.md](AGENTS.md) | Universal instructions and rules for AI coding agents |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Live progress tracker and agent handoff log |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Detailed 12-step build plan and acceptance criteria |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, layering rules, and offline data flow |
+| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Planned SQLite schema, preferences, and backup format |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records (ADRs) |
+| [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Coding conventions, security rules, and Definition of Done |
+| [docs/CONTRIBUTING_AI.md](docs/CONTRIBUTING_AI.md) | Copy-paste prompts and AI-native development playbook |
+
+---
+
+## License
+
+See [LICENSE](LICENSE).
