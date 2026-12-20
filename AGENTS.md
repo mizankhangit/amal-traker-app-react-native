@@ -17,18 +17,18 @@ This file is the **single source of truth** for any AI coding agent (Antigravity
 
 > **Status note:** Only packages listed as **Installed** exist today. Do **not** import Planned packages until they are installed in their respective roadmap step.
 
-- **Installed (Step 1):**
+- **Installed (Steps 1–2):**
   - Expo SDK `~58.1.4` (`expo-router ~58.1.1`, `expo-status-bar ~58.0.6`, `expo-splash-screen ~58.0.15`, `expo-font ~58.0.12`, `expo-constants ~58.0.16`, `expo-device ~58.0.5`, `expo-image ~58.0.19`, `expo-linking ~58.0.17`, `expo-system-ui ~58.0.7`, `expo-web-browser ~58.1.0`, `expo-glass-effect ~58.0.6`, `expo-symbols ~58.0.5`, `@expo/ui ~58.2.0`)
   - React `19.3.0`, React Native `0.88.2`, TypeScript `~6.0.3` (`strict: true`)
-  - Navigation/UI primitives: `react-native-safe-area-context ~5.11.1`, `react-native-screens ~4.31.0`, `react-native-gesture-handler ~3.3.0`, `react-native-reanimated 4.7.1`, `react-native-worklets 0.13.3`
+  - Navigation/Animation primitives: `react-native-safe-area-context ~5.11.1`, `react-native-screens ~4.31.0`, `react-native-gesture-handler ~3.3.0`, `react-native-reanimated 4.7.1`, `react-native-worklets 0.13.3`
+  - Styling & UI (Step 2): `nativewind ^4.2.7`, `tailwindcss ^3.4.19` (dev), `tailwindcss-animate ^1.0.7`, `class-variance-authority ^0.7.1`, `clsx ^2.1.1`, `tailwind-merge ^3.7.3`, `lucide-react-native ^1.94.0`, `react-native-svg 15.16.0`, `@rn-primitives/portal ^1.5.3`, `@rn-primitives/slot ^1.5.2`, `@rn-primitives/switch ^1.5.2`
   - Linting: `eslint ^9.0.0`, `eslint-config-expo ~58.0.4`
 - **Planned (NOT yet installed — see [docs/ROADMAP.md](docs/ROADMAP.md)):**
-  - Styling & UI (Step 2): NativeWind + React Native Reusables + `lucide-react-native` *(verify Expo SDK 58 / RN 0.88.2 / Reanimated 4.7.1 compatibility before installing!)*
   - i18n (Step 4): `i18next`, `react-i18next`, `expo-localization`, Bangla Google Font
   - Storage & State (Step 5): `expo-sqlite`, `@react-native-async-storage/async-storage`, `zustand`
   - Prayer/Date (Step 6): `adhan`, `date-fns`
   - Forms/Validation (Step 8): `react-hook-form`, `zod`
-  - Tasbih/Charts (Steps 9–10): `expo-haptics`, `react-native-svg`, charting lib
+  - Tasbih/Charts (Steps 9–10): `expo-haptics`, optional charting lib (`react-native-svg` already installed)
   - Notifications (Step 11): `expo-notifications`
   - Backup/Security (Step 12): `expo-file-system`, `expo-sharing`, `expo-document-picker`, optional `expo-local-authentication`
 
@@ -75,9 +75,10 @@ Before starting any task, read only what you need in this order:
 1. `docs/PROGRESS.md` — current step, completed work, open caveats, handoff notes.
 2. `docs/ROADMAP.md` — exact scope and acceptance criteria for the target step.
 3. `docs/CONVENTIONS.md` — naming, TypeScript, UI, security, and DoD rules.
-4. `docs/ARCHITECTURE.md` — when adding files, layers, or dependencies.
-5. `docs/DATA_MODEL.md` — when touching SQLite, AsyncStorage, Zustand, or backup/restore.
-6. `docs/DECISIONS.md` — before proposing architectural or library changes.
+4. `docs/DESIGN_SYSTEM.md` — color tokens, typography, spacing, and micro-interaction standards (before building or editing UI).
+5. `docs/ARCHITECTURE.md` — when adding files, layers, or dependencies.
+6. `docs/DATA_MODEL.md` — when touching SQLite, AsyncStorage, Zustand, or backup/restore.
+7. `docs/DECISIONS.md` — before proposing architectural or library changes.
 
 ## 6. AI-Native Task Workflow (Mandatory)
 
@@ -125,4 +126,5 @@ npx expo install --fix      # Fix incompatible package versions
 | [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Planned SQLite schema, AsyncStorage keys, backup format |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records (ADRs) |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Code standards, security rules, and Definition of Done |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | UI/UX principles, color tokens, typography, and micro-interactions |
 | [docs/CONTRIBUTING_AI.md](docs/CONTRIBUTING_AI.md) | Prompt templates & playbook for any AI agent |

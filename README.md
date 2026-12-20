@@ -6,7 +6,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 - **Bilingual** — Bangla (`bn`) and English (`en`) support (planned in Step 4).
 - **Step-by-step & AI-native** — documented so both human developers and any AI coding agent can pick up work cleanly.
 
-> **Current Status:** Step 1 of 12 complete (clean Expo SDK 58 project & folder structure). Next: **Step 2 — NativeWind, Theme & React Native Reusables Setup**. See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Current Status:** Step 2 of 12 complete (NativeWind v4, Light/Dark design tokens, layout primitives, and initial React Native Reusables components). Next: **Step 3 — Navigation Skeleton (Bottom Tabs + Modal)**. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ---
 
@@ -30,7 +30,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 | Framework | Expo SDK 58, React 19.3, React Native 0.88.2, TypeScript 6 (`strict`) | Installed |
 | Navigation | Expo Router 58 (`src/app/`) | Installed |
 | Linting | ESLint 9 + `eslint-config-expo` | Installed |
-| Styling & UI | NativeWind + React Native Reusables + `lucide-react-native` | Planned (Step 2) |
+| Styling & UI | NativeWind v4 + React Native Reusables + `lucide-react-native` + `react-native-svg` | Installed (Step 2) |
 | i18n | `i18next` + `react-i18next` + `expo-localization` + Bangla font | Planned (Step 4) |
 | Local Data | `expo-sqlite` + `AsyncStorage` + `zustand` | Planned (Step 5) |
 | Prayer & Date | `adhan` + `date-fns` | Planned (Step 6) |
@@ -105,6 +105,7 @@ npx expo-doctor             # Diagnose Expo config/dependency issues
 | [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Planned SQLite schema, preferences, and backup format |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records (ADRs) |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Coding conventions, security rules, and Definition of Done |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Visual design tokens, UX principles, and micro-interactions |
 | [docs/CONTRIBUTING_AI.md](docs/CONTRIBUTING_AI.md) | Copy-paste prompts and AI-native development playbook |
 
 ---

@@ -1,15 +1,31 @@
-import { Stack } from 'expo-router';
+import '@/global.css';
+import 'react-native-reanimated';
+
+import { PortalHost } from '@rn-primitives/portal';
+import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { NAV_THEME } from '@/constants/theme';
+import { useAppTheme } from '@/hooks/use-app-theme';
 
 export default function RootLayout() {
+  const { mode, isDark } = useAppTheme();
+
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      />
-    </>
+    <GestureHandlerRootView
+      style={{ flex: 1, backgroundColor: NAV_THEME[mode].colors.background }}
+    >
+      <ThemeProvider value={NAV_THEME[mode]}>
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: NAV_THEME[mode].colors.background },
+          }}
+        />
+        <PortalHost />
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

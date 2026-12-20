@@ -30,7 +30,9 @@ Follow these rules across all code added to **Amal Tracker**.
 - **React Compiler is enabled** (`app.json` → `experiments.reactCompiler: true`): avoid mutating props/state objects or calling impure functions during render.
 - Always use `SafeAreaView` (or `useSafeAreaInsets`) from `react-native-safe-area-context` — never React Native's deprecated built-in `SafeAreaView`.
 - From **Step 4 onward**, never hardcode user-visible English/Bangla text inside screens or feature components; use `useTranslation()`.
-- Use `Pressable` with clear touch targets (`>= 44x44` pt) and accessibility labels (`accessibilityLabel`, `accessibilityRole`) on interactive controls.
+- **Zero hardcoded design tokens (from Step 2 onward):** Never write raw hex/rgb/hsl colors or arbitrary spacing/radius/font-size/animation-duration values inside screens or components. Always consume semantic NativeWind token classes (`bg-background`, `text-foreground`, `bg-card`, `border-border`, `rounded-card`, etc.) or typed constants from `src/constants/theme.ts`. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+- **Consistent UI structure (from Step 2 onward):** Build screens using the shared layout primitives (`ScreenContainer`, `ScreenHeader`, `Section`, `SectionHeader`) and build `src/components/ui/` primitives with `cva` + `cn()`.
+- Use `Pressable` (or the shared `AnimatedPressable`) with clear touch targets (`>= 44x44` pt) and accessibility labels (`accessibilityLabel`, `accessibilityRole`) on interactive controls.
 - Use `YYYY-MM-DD` **local calendar dates** everywhere in worship logs (avoid `new Date().toISOString().slice(0, 10)`).
 
 ## 4. Security & Privacy Guardrails
