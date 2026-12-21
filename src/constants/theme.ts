@@ -120,8 +120,15 @@ export const SPACING = {
   rowGap: 12,
 } as const;
 
+export const FONT_FAMILY = {
+  regular: 'HindSiliguri_400Regular',
+  medium: 'HindSiliguri_500Medium',
+  semibold: 'HindSiliguri_600SemiBold',
+  bold: 'HindSiliguri_700Bold',
+} as const;
+
 export const LAYOUT = {
-  tabBarContentHeight: 60,
+  tabBarContentHeight: 62,
   tabBarPaddingTop: 8,
   tabBarMinPaddingBottom: 10,
   tabBarLabelSize: 12,

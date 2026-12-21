@@ -1,0 +1,79 @@
+{
+  "common": {
+    "appName": "Amal Tracker",
+    "appSubtitle": "আমল ট্র্যাকার",
+    "close": "Close",
+    "stepBadge": "Step {{step}}"
+  },
+  "tabs": {
+    "today": "Today",
+    "tasbih": "Tasbih",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "salah": {
+    "status": {
+      "jamat": "Jamat",
+      "performed": "Performed",
+      "qaza": "Qaza",
+      "missed": "Missed"
+    }
+  },
+  "today": {
+    "title": "Today",
+    "subtitle": "Amal Tracker",
+    "addAmalLabel": "Add custom amal",
+    "prayerCardTitle": "Hijri Date & Next Prayer",
+    "prayerCardDescription": "Offline prayer times and live countdown will appear here.",
+    "salahSection": "Daily Salah",
+    "salahDescription": "Five daily prayers and optional Nafl tracking are ready for Step {{step}}.",
+    "amalSection": "Daily Amal",
+    "amalCardTitle": "Custom Amal & Checklist",
+    "amalCardDescription": "Tap below to preview the Add Custom Amal modal route.",
+    "openAmalModal": "Open Amal Modal"
+  },
+  "tasbih": {
+    "title": "Tasbih",
+    "subtitle": "Digital Zikr Counter",
+    "cardTitle": "Digital Tasbih Coming Soon",
+    "cardDescription": "Smooth progress ring, tactile haptics, presets, and daily history arrive in Step {{step}}."
+  },
+  "stats": {
+    "title": "Stats",
+    "subtitle": "Streaks & Monthly Progress",
+    "overviewSection": "Overview",
+    "streakBadge": "{{count}} Day Streak",
+    "cardTitle": "Calendar Heatmap & Charts",
+    "cardDescription": "Weekly summaries, streaks, and monthly insights will connect to SQLite in Step {{step}}."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Preferences & Offline Data",
+    "appearanceSection": "Appearance",
+    "darkThemeName": "Night Sanctuary",
+    "lightThemeName": "Warm Paper",
+    "darkThemeDescription": "Dark mode is enabled",
+    "lightThemeDescription": "Light mode is enabled",
+    "toggleDarkModeLabel": "Toggle dark mode",
+    "languageSection": "Language",
+    "languageTitle": "App Language",
+    "languageDescription": "Switch instantly between Bangla and English",
+    "languagePersistenceNote": "Saving your language after restart connects in Step {{step}}.",
+    "languageBangla": "বাংলা",
+    "languageEnglish": "English",
+    "comingNextSection": "Coming Next",
+    "cityTitle": "City & Prayer Method",
+    "cityDescription": "Offline prayer times & Hijri offset",
+    "remindersTitle": "Reminders",
+    "remindersDescription": "Local offline notifications",
+    "backupTitle": "Backup & Restore",
+    "backupDescription": "JSON export/import on device"
+  },
+  "amalModal": {
+    "title": "Add Amal",
+    "subtitle": "Modal Route Skeleton",
+    "closeLabel": "Close modal",
+    "cardTitle": "Custom Amal Form",
+    "cardDescription": "React Hook Form + Zod validation and SQLite save, edit, and archive actions will be built here in Step {{step}}."
+  }
+}

@@ -6,7 +6,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 - **Bilingual** — Bangla (`bn`) and English (`en`) support (planned in Step 4).
 - **Step-by-step & AI-native** — documented so both human developers and any AI coding agent can pick up work cleanly.
 
-> **Current Status:** Step 3 of 12 complete (Bottom Tab navigation for Today, Tasbih, Stats, Settings + `amal-modal` route). Next: **Step 4 — Multi-language Support (Bangla & English + Font)**. See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Current Status:** Step 4 of 12 complete (Bilingual Bangla/English i18n, Hind Siliguri font, digit formatter, live language toggle). Next: **Step 5 — Local Database & State Layer (SQLite + AsyncStorage + Zustand)**. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ---
 
@@ -31,7 +31,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 | Navigation | Expo Router 58 (`src/app/`) | Installed |
 | Linting | ESLint 9 + `eslint-config-expo` | Installed |
 | Styling & UI | NativeWind v4 + React Native Reusables + `lucide-react-native` + `react-native-svg` | Installed (Step 2) |
-| i18n | `i18next` + `react-i18next` + `expo-localization` + Bangla font | Planned (Step 4) |
+| i18n & Fonts | `i18next` + `react-i18next` + `expo-localization` + Hind Siliguri | Installed (Step 4) |
 | Local Data | `expo-sqlite` + `AsyncStorage` + `zustand` | Planned (Step 5) |
 | Prayer & Date | `adhan` + `date-fns` | Planned (Step 6) |
 | Forms & Validation | `react-hook-form` + `zod` | Planned (Step 8) |

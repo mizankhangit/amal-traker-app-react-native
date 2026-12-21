@@ -26,7 +26,7 @@ export const badgeVariants = cva(
   }
 );
 
-export const badgeTextVariants = cva('text-caption font-semibold', {
+export const badgeTextVariants = cva('text-caption font-ui-semibold', {
   variants: {
     variant: {
       default: 'text-primary-foreground',

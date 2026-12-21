@@ -4,50 +4,58 @@
 
 ## Current Status
 
-- **Completed:** Step 3 (Navigation Skeleton — Bottom Tabs + Modal)
-- **Next Step:** **Step 4 — Multi-language Support (Bangla & English + Font)**
+- **Completed:** Step 4 (Multi-language Support — Bangla & English + Hind Siliguri Font)
+- **Next Step:** **Step 5 — Local Database & State Layer (SQLite + AsyncStorage + Zustand)**
 - **Last Verified:**
   - `npm run verify` (`tsc --noEmit` + `expo lint`) passed with 0 errors and 0 warnings.
+  - `npx expo-doctor` passed (`20/20 checks passed`).
+  - `en.json` and `bn.json` key parity check passed (`59/59 keys`).
   - Zero hardcoded colors check (`src/app`, `src/components`) passed.
-  - `npx expo export --platform ios` bundled cleanly (`4025 modules`, Hermes bytecode, React Compiler enabled).
+  - `npx expo export --platform android` bundled cleanly (`4179 modules`, Hind Siliguri fonts included). *(Note: subsequent `src/i18n/index.ts` ESLint cleanup used `createInstance()` + `I18nextProvider` and passed `npm run verify`.)*
 
 ---
 
 ## Completed Steps
 
-### 2026-12-20 — Step 3: Navigation Skeleton (Bottom Tabs + Modal)
-- **Summary:** Replaced the temporary root `src/app/index.tsx` with the Expo Router `(tabs)` navigator (`Today`, `Tasbih`, `Stats`, `Settings`) and `amal-modal` (`presentation: 'modal'`, `slide_from_bottom`). Added `AnimatedTabIcon` (spring scale + semantic pill highlight using Reanimated 4 `.set()` and `useReducedMotion()`), `useSectionEnter` staggered entry hook, `LAYOUT` tab-bar metrics + `secondaryForeground` mirror token in `src/constants/theme.ts`. Kept live Light/Dark mode toggle inside `Settings`.
+### 2026-12-21 — Step 4: Multi-language Support (Bangla & English + Font)
+- **Summary:** Installed `expo-localization`, `i18next`, `react-i18next`, and `@expo-google-fonts/hind-siliguri`. Added `expo-localization` config plugin (`supportedLocales: ["en", "bn"]`) in `app.json`. Created `src/i18n/{index.ts,en.json,bn.json}` using `createInstance()` + `<I18nextProvider>` and device locale auto-detection. Added `src/lib/format.ts` (`localizeDigits`, `formatNumber`) for Bangla/English digits. Added `FONT_FAMILY` tokens in `src/constants/theme.ts` and `font-ui-*` Hind Siliguri families + taller Bangla-friendly line heights in `tailwind.config.js` (removing conflicting `fontWeight` inside `fontSize`). Built `LanguageToggle` (`বাংলা` | `English`) in `Settings`, wired `SplashScreen.preventAutoHideAsync()` / `hideAsync()` in `src/app/_layout.tsx`, and translated **all** Step 3 screens and tab labels.
 - **Files created/modified:**
-  - Removed: `src/app/index.tsx`
-  - Added: `src/app/(tabs)/_layout.tsx`, `src/app/(tabs)/{index,tasbih,stats,settings}.tsx`, `src/app/amal-modal.tsx`, `src/components/layout/animated-tab-icon.tsx`, `src/hooks/use-section-enter.ts`
-  - Modified: `src/app/_layout.tsx`, `src/constants/theme.ts`, `README.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`
-- **Verification:** `npm run verify` passed (0 errors, 0 warnings); zero hardcoded colors check clean; `npx expo export --platform ios` bundled cleanly (`4025 modules`).
+  - Config/Tokens: `app.json`, `package.json`, `tailwind.config.js`, `src/constants/theme.ts`
+  - i18n & Helpers: `src/i18n/{index.ts,en.json,bn.json}`, `src/lib/format.ts`
+  - Components: `src/components/settings/language-toggle.tsx`, `src/components/ui/{text,button,badge,input}.tsx`
+  - Screens: `src/app/_layout.tsx`, `src/app/(tabs)/{_layout,index,tasbih,stats,settings}.tsx`, `src/app/amal-modal.tsx`
+  - Docs: `AGENTS.md`, `README.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`
+- **Verification:** `npm run verify` passed (0 errors, 0 warnings); `npx expo-doctor` 20/20 passed; `59/59` translation key parity; zero hardcoded colors.
+
+### 2026-12-20 — Step 3: Navigation Skeleton (Bottom Tabs + Modal)
+- **Summary:** Added `(tabs)` (`Today`, `Tasbih`, `Stats`, `Settings`) + `amal-modal`, `AnimatedTabIcon`, and `useSectionEnter`. Committed & pushed (`a78dafe`). Verified live on Android emulator (`emulator-5554`) via `exp://127.0.0.1:8081`.
 
 ### 2026-12-20 — Step 2: NativeWind, Theme & React Native Reusables Setup
-- **Summary:** Installed NativeWind `4.2.7` + Tailwind CSS `3.4.19` + `react-native-svg` `15.16.0` + `lucide-react-native` + `class-variance-authority` + `clsx` + `tailwind-merge` + `tailwindcss-animate` + `@rn-primitives/{portal,slot,switch}`. Created single-source-of-truth tokens (`src/global.css`, `tailwind.config.js`, `src/constants/theme.ts`), layout primitives (`ScreenContainer`, `ScreenHeader`, `Section`, `SectionHeader`), `useAppTheme`, `cn()`, and reusable UI primitives (`Text`, `AnimatedPressable`, `Button`, `Card`, `Badge`, `Input`, `Switch`, `Icon`). Committed & pushed (`5a774bc`).
+- **Summary:** Configured NativeWind `4.2.7`, Tailwind `3.4.19`, single-source-of-truth tokens, layout primitives, and initial reusable UI primitives. Committed & pushed (`5a774bc`).
 
 ### 2026-12-20 — AI-Native Documentation & Engineering Setup (Pre-Step 2)
-- **Summary:** Created `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `README.md`, `docs/` suite, and `typecheck` / `verify` scripts in `package.json`. Committed & pushed (`53f0fe2`).
+- **Summary:** Created `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `README.md`, `docs/` suite, and `verify` scripts (`53f0fe2`).
 
 ### 2026-12-20 — Step 1: Project Setup & Folder Structure
-- **Summary:** Created Expo SDK 58 (`default@sdk-58`) TypeScript project inside `/Users/mizanur/amal-traker`, removed template demo files/assets/scripts, created clean `src/` directory layout, configured ESLint, updated app display name to `"Amal Tracker"`.
+- **Summary:** Created Expo SDK 58 TypeScript project and clean `src/` layout.
 
 ---
 
 ## Important Caveats & Notes for Next Agent
 
-1. **Zero Hardcoded Design Values:** Never write `#hex`, `rgb()`, `hsl()`, or arbitrary spacing/radius/font-size/timing literals in `src/app/` or `src/components/`. Consume semantic NativeWind classes or `src/constants/theme.ts`.
-2. **Tailwind v3 Alpha Syntax:** Color tokens in `tailwind.config.js` use `hsl(var(--token) / <alpha-value>)`.
-3. **Reanimated 4 + React Compiler:** Use `sharedValue.set(...)` (not `.value = ...`) and respect `useReducedMotion()`.
-4. **NativeWind Babel:** `nativewind/babel` already includes `react-native-reanimated/plugin`; do not duplicate it.
-5. **Step 4 Note (i18n + Bangla Font):** Check SDK 58 compatibility for `expo-localization`, `i18next`, `react-i18next`, and `@expo-google-fonts/hind-siliguri` (or `noto-sans-bengali`), install Expo packages with `npx expo install`, and coordinate `SplashScreen.preventAutoHideAsync()` / `hideAsync()` properly once fonts load. Remember to translate all tab labels, headers, and screen copy created in Step 3 (`src/app/(tabs)/*`, `src/app/amal-modal.tsx`).
+1. **Custom Font Tokens (Android Fix):** Always use `font-ui-regular` / `font-ui-medium` / `font-ui-semibold` / `font-ui-bold` (from `tailwind.config.js`) or `FONT_FAMILY.*` (from `src/constants/theme.ts`) instead of Tailwind `font-bold`/`font-semibold`, so Android always renders the exact Hind Siliguri weight TTF without falling back.
+2. **No Hardcoded UI Strings:** Route every user-visible string through `useTranslation()` and update both `src/i18n/en.json` and `src/i18n/bn.json` together. Use `formatNumber()` / `localizeDigits()` from `@/lib/format` for numbers.
+3. **Zero Hardcoded Design Values:** Consume semantic NativeWind classes or `src/constants/theme.ts`.
+4. **Reanimated 4 + React Compiler:** Use `sharedValue.set(...)` and respect `useReducedMotion()`.
+5. **Step 5 Persistence Hook:** Wire `AsyncStorage` persistence for **both** `language` (call `changeAppLanguage()` on hydration) and `theme` (`setColorScheme()` on hydration), plus SQLite tables from `docs/DATA_MODEL.md` (`salah_logs`, `amals`, `amal_logs`, `tasbih_items`, `tasbih_logs`) with parameterized queries and Zod validation.
+6. **Android Emulator Tip:** If Expo Go hangs on loading after a Wi-Fi IP change, run `adb reverse tcp:8081 tcp:8081` and launch via `npx expo start --localhost` or press `a`.
 
 ---
 
-## Ready-to-Use Handoff Prompt for Step 4
+## Ready-to-Use Handoff Prompt for Step 5
 
 ```text
-Read AGENTS.md, docs/PROGRESS.md, docs/ROADMAP.md, docs/DESIGN_SYSTEM.md, and docs/CONVENTIONS.md first.
-Let's start Step 4 (Multi-language Support — Bangla & English + Bangla Font).
-Verify package compatibility with Expo SDK 58 / React 19.3 / RN 0.88.2 first, share a brief plan, set up i18next + bn.json/en.json + digit formatter + Bangla font + language toggle in Settings (translate all Step 3 strings), keep zero hardcoded colors/magic numbers, run `npm run verify` and `npx expo-doctor`, update docs/PROGRESS.md and docs/ROADMAP.md, and explain how to test in Expo Go.
+Read AGENTS.md, docs/PROGRESS.md, docs/ROADMAP.md, docs/DATA_MODEL.md, and docs/CONVENTIONS.md first.
+Let's start Step 5 (Local Database & State Layer — expo-sqlite + AsyncStorage + Zustand + Zod).
+Verify Expo SDK 58 compatibility, install packages via npx expo install where appropriate, build parameterized SQLite repos, local YYYY-MM-DD date helper, seed defaults, Zod-validated AsyncStorage settings store (persisting language + theme across restarts!), run `npm run verify` and `npx expo-doctor`, update docs/PROGRESS.md and docs/ROADMAP.md, and explain clearly how everything works.
 ```

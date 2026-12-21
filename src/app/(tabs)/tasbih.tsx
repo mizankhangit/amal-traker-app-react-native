@@ -1,4 +1,5 @@
 import { CircleDot } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -14,8 +15,12 @@ import {
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useSectionEnter } from '@/hooks/use-section-enter';
+import { normalizeLanguage } from '@/i18n';
+import { formatNumber } from '@/lib/format';
 
 export default function TasbihScreen() {
+  const { t, i18n } = useTranslation();
+  const language = normalizeLanguage(i18n.language);
   const enterHeader = useSectionEnter(0);
   const enterCard = useSectionEnter(1);
 
@@ -23,11 +28,13 @@ export default function TasbihScreen() {
     <ScreenContainer>
       <Animated.View entering={enterHeader}>
         <ScreenHeader
-          title="Tasbih"
-          subtitle="Digital Zikr Counter"
+          title={t('tasbih.title')}
+          subtitle={t('tasbih.subtitle')}
           rightAction={
             <Badge variant="muted">
-              <Text>Step 9</Text>
+              <Text>
+                {t('common.stepBadge', { step: formatNumber(9, language) })}
+              </Text>
             </Badge>
           }
         />
@@ -39,9 +46,9 @@ export default function TasbihScreen() {
             <Icon as={CircleDot} size="xl" color="accentForeground" />
           </View>
           <CardHeader className="items-center">
-            <CardTitle>Digital Tasbih Coming Soon</CardTitle>
+            <CardTitle>{t('tasbih.cardTitle')}</CardTitle>
             <CardDescription className="text-center">
-              Smooth progress ring, tactile haptics, presets, and daily history arrive in Step 9.
+              {t('tasbih.cardDescription', { step: formatNumber(9, language) })}
             </CardDescription>
           </CardHeader>
         </Card>

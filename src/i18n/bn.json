@@ -1,0 +1,79 @@
+{
+  "common": {
+    "appName": "আমল ট্র্যাকার",
+    "appSubtitle": "Amal Tracker",
+    "close": "বন্ধ করুন",
+    "stepBadge": "ধাপ {{step}}"
+  },
+  "tabs": {
+    "today": "আজ",
+    "tasbih": "তসবিহ",
+    "stats": "হিসাব",
+    "settings": "সেটিংস"
+  },
+  "salah": {
+    "status": {
+      "jamat": "জামাতে",
+      "performed": "আদায়",
+      "qaza": "কাজা",
+      "missed": "মিস"
+    }
+  },
+  "today": {
+    "title": "আজ",
+    "subtitle": "আমল ট্র্যাকার",
+    "addAmalLabel": "নতুন আমল যোগ করুন",
+    "prayerCardTitle": "হিজরি তারিখ ও পরবর্তী ওয়াক্ত",
+    "prayerCardDescription": "অফলাইন নামাজের সময়সূচি ও লাইভ কাউন্টডাউন এখানে দেখাবে।",
+    "salahSection": "দৈনিক নামাজ",
+    "salahDescription": "পাঁচ ওয়াক্ত ফরজ ও ঐচ্ছিক নফল নামাজ ট্র্যাকিং ধাপ {{step}}-এ যুক্ত হবে।",
+    "amalSection": "দৈনিক আমল",
+    "amalCardTitle": "কাস্টম আমল ও চেকলিস্ট",
+    "amalCardDescription": "নতুন আমল যোগ করার মোডাল স্ক্রিন দেখতে নিচের বাটনে ট্যাপ করুন।",
+    "openAmalModal": "আমল মোডাল খুলুন"
+  },
+  "tasbih": {
+    "title": "তসবিহ",
+    "subtitle": "ডিজিটাল যিকির কাউন্টার",
+    "cardTitle": "ডিজিটাল তসবিহ আসছে",
+    "cardDescription": "স্মুথ প্রোগ্রেস রিং, হ্যাপটিক ভাইব্রেশন, প্রিসেট ও দৈনিক হিস্ট্রি ধাপ {{step}}-এ যুক্ত হবে।"
+  },
+  "stats": {
+    "title": "হিসাব",
+    "subtitle": "স্ট্রিক ও মাসিক অগ্রগতি",
+    "overviewSection": "সংক্ষিপ্ত চিত্র",
+    "streakBadge": "{{count}} দিনের স্ট্রিক",
+    "cardTitle": "ক্যালেন্ডার হিটম্যাপ ও চার্ট",
+    "cardDescription": "সাপ্তাহিক সারসংক্ষেপ, স্ট্রিক ও মাসিক রিপোর্ট ধাপ {{step}}-এ SQLite-এর সাথে যুক্ত হবে।"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "subtitle": "পছন্দ ও অফলাইন ডেটা",
+    "appearanceSection": "থিম ও লুক",
+    "darkThemeName": "রাতের শান্ত থিম",
+    "lightThemeName": "হালকা কাগজ থিম",
+    "darkThemeDescription": "ডার্ক মোড চালু আছে",
+    "lightThemeDescription": "লাইট মোড চালু আছে",
+    "toggleDarkModeLabel": "ডার্ক মোড চালু বা বন্ধ করুন",
+    "languageSection": "ভাষা",
+    "languageTitle": "অ্যাপের ভাষা",
+    "languageDescription": "সাথে সাথে বাংলা ও ইংরেজির মধ্যে পরিবর্তন করুন",
+    "languagePersistenceNote": "অ্যাপ বন্ধ করে খুললেও ভাষা মনে রাখা ধাপ {{step}}-এ যুক্ত হবে।",
+    "languageBangla": "বাংলা",
+    "languageEnglish": "English",
+    "comingNextSection": "পরবর্তীতে আসছে",
+    "cityTitle": "শহর ও নামাজের পদ্ধতি",
+    "cityDescription": "অফলাইন নামাজের সময় ও হিজরি অ্যাডজাস্টমেন্ট",
+    "remindersTitle": "রিমাইন্ডার",
+    "remindersDescription": "অফলাইন লোকাল নোটিফিকেশন",
+    "backupTitle": "ব্যাকআপ ও রিস্টোর",
+    "backupDescription": "ডিভাইসে JSON এক্সপোর্ট ও ইমপোর্ট"
+  },
+  "amalModal": {
+    "title": "নতুন আমল",
+    "subtitle": "মোডাল রাউট স্কেলেটন",
+    "closeLabel": "মোডাল বন্ধ করুন",
+    "cardTitle": "কাস্টম আমল ফর্ম",
+    "cardDescription": "React Hook Form + Zod ভ্যালিডেশন ও SQLite সেভ, এডিট ও আর্কাইভ সুবিধা ধাপ {{step}}-এ তৈরি হবে।"
+  }
+}

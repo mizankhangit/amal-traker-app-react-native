@@ -6,23 +6,23 @@ import {
   Moon,
   Sun,
 } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { ScreenContainer } from '@/components/layout/screen-container';
 import { ScreenHeader } from '@/components/layout/screen-header';
 import { Section, SectionHeader } from '@/components/layout/section';
+import { LanguageToggle } from '@/components/settings/language-toggle';
 import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardDescription,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Icon, type IconProps } from '@/components/ui/icon';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { useAppTheme } from '@/hooks/use-app-theme';
 import { useSectionEnter } from '@/hooks/use-section-enter';
+import { normalizeLanguage } from '@/i18n';
+import { formatNumber } from '@/lib/format';
 
 interface PlannedRowProps {
   icon: IconProps['as'];
@@ -52,19 +52,25 @@ function PlannedSettingRow({ icon, title, description, step }: PlannedRowProps) 
 
 export default function SettingsScreen() {
   const { isDark, toggleColorScheme } = useAppTheme();
+  const { t, i18n } = useTranslation();
+  const language = normalizeLanguage(i18n.language);
   const enterHeader = useSectionEnter(0);
   const enterAppearance = useSectionEnter(1);
-  const enterUpcoming = useSectionEnter(2);
+  const enterLanguage = useSectionEnter(2);
+  const enterUpcoming = useSectionEnter(3);
 
   return (
     <ScreenContainer>
       <Animated.View entering={enterHeader}>
-        <ScreenHeader title="Settings" subtitle="Preferences & Offline Data" />
+        <ScreenHeader
+          title={t('settings.title')}
+          subtitle={t('settings.subtitle')}
+        />
       </Animated.View>
 
       <Animated.View entering={enterAppearance}>
         <Section>
-          <SectionHeader title="Appearance" />
+          <SectionHeader title={t('settings.appearanceSection')} />
           <Card>
             <View className="flex-row items-center justify-between gap-3">
               <View className="flex-1 flex-row items-center gap-3">
@@ -76,52 +82,76 @@ export default function SettingsScreen() {
                   />
                 </View>
                 <View className="flex-1 gap-0.5">
-                  <CardTitle>{isDark ? 'Night Sanctuary' : 'Warm Paper'}</CardTitle>
+                  <CardTitle>
+                    {isDark
+                      ? t('settings.darkThemeName')
+                      : t('settings.lightThemeName')}
+                  </CardTitle>
                   <CardDescription>
-                    {isDark ? 'Dark mode is enabled' : 'Light mode is enabled'}
+                    {isDark
+                      ? t('settings.darkThemeDescription')
+                      : t('settings.lightThemeDescription')}
                   </CardDescription>
                 </View>
               </View>
               <Switch
                 checked={isDark}
                 onCheckedChange={toggleColorScheme}
-                accessibilityLabel="Toggle dark mode"
+                accessibilityLabel={t('settings.toggleDarkModeLabel')}
               />
             </View>
           </Card>
         </Section>
       </Animated.View>
 
+      <Animated.View entering={enterLanguage}>
+        <Section>
+          <SectionHeader title={t('settings.languageSection')} />
+          <Card className="gap-4">
+            <View className="flex-row items-center gap-3">
+              <View className="h-10 w-10 items-center justify-center rounded-pill bg-accent">
+                <Icon as={Globe} size="md" color="accentForeground" />
+              </View>
+              <View className="flex-1 gap-0.5">
+                <CardTitle>{t('settings.languageTitle')}</CardTitle>
+                <CardDescription>
+                  {t('settings.languageDescription')}
+                </CardDescription>
+              </View>
+            </View>
+            <LanguageToggle />
+            <Text variant="caption">
+              {t('settings.languagePersistenceNote', {
+                step: formatNumber(5, language),
+              })}
+            </Text>
+          </Card>
+        </Section>
+      </Animated.View>
+
       <Animated.View entering={enterUpcoming}>
         <Section>
-          <SectionHeader title="Coming Next" />
+          <SectionHeader title={t('settings.comingNextSection')} />
           <Card className="gap-4">
             <PlannedSettingRow
-              icon={Globe}
-              title="Language"
-              description="বাংলা / English toggle"
-              step="Step 4"
-            />
-            <View className="h-px bg-border" />
-            <PlannedSettingRow
               icon={MapPin}
-              title="City & Prayer Method"
-              description="Offline prayer times & Hijri offset"
-              step="Step 6"
+              title={t('settings.cityTitle')}
+              description={t('settings.cityDescription')}
+              step={t('common.stepBadge', { step: formatNumber(6, language) })}
             />
             <View className="h-px bg-border" />
             <PlannedSettingRow
               icon={Bell}
-              title="Reminders"
-              description="Local offline notifications"
-              step="Step 11"
+              title={t('settings.remindersTitle')}
+              description={t('settings.remindersDescription')}
+              step={t('common.stepBadge', { step: formatNumber(11, language) })}
             />
             <View className="h-px bg-border" />
             <PlannedSettingRow
               icon={Download}
-              title="Backup & Restore"
-              description="JSON export/import on device"
-              step="Step 12"
+              title={t('settings.backupTitle')}
+              description={t('settings.backupDescription')}
+              step={t('common.stepBadge', { step: formatNumber(12, language) })}
             />
           </Card>
         </Section>

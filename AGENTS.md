@@ -17,14 +17,14 @@ This file is the **single source of truth** for any AI coding agent (Antigravity
 
 > **Status note:** Only packages listed as **Installed** exist today. Do **not** import Planned packages until they are installed in their respective roadmap step.
 
-- **Installed (Steps 1–2):**
+- **Installed (Steps 1–4):**
   - Expo SDK `~58.1.4` (`expo-router ~58.1.1`, `expo-status-bar ~58.0.6`, `expo-splash-screen ~58.0.15`, `expo-font ~58.0.12`, `expo-constants ~58.0.16`, `expo-device ~58.0.5`, `expo-image ~58.0.19`, `expo-linking ~58.0.17`, `expo-system-ui ~58.0.7`, `expo-web-browser ~58.1.0`, `expo-glass-effect ~58.0.6`, `expo-symbols ~58.0.5`, `@expo/ui ~58.2.0`)
   - React `19.3.0`, React Native `0.88.2`, TypeScript `~6.0.3` (`strict: true`)
   - Navigation/Animation primitives: `react-native-safe-area-context ~5.11.1`, `react-native-screens ~4.31.0`, `react-native-gesture-handler ~3.3.0`, `react-native-reanimated 4.7.1`, `react-native-worklets 0.13.3`
   - Styling & UI (Step 2): `nativewind ^4.2.7`, `tailwindcss ^3.4.19` (dev), `tailwindcss-animate ^1.0.7`, `class-variance-authority ^0.7.1`, `clsx ^2.1.1`, `tailwind-merge ^3.7.3`, `lucide-react-native ^1.94.0`, `react-native-svg 15.16.0`, `@rn-primitives/portal ^1.5.3`, `@rn-primitives/slot ^1.5.2`, `@rn-primitives/switch ^1.5.2`
+  - i18n & Fonts (Step 4): `expo-localization`, `i18next`, `react-i18next`, `@expo-google-fonts/hind-siliguri`
   - Linting: `eslint ^9.0.0`, `eslint-config-expo ~58.0.4`
 - **Planned (NOT yet installed — see [docs/ROADMAP.md](docs/ROADMAP.md)):**
-  - i18n (Step 4): `i18next`, `react-i18next`, `expo-localization`, Bangla Google Font
   - Storage & State (Step 5): `expo-sqlite`, `@react-native-async-storage/async-storage`, `zustand`
   - Prayer/Date (Step 6): `adhan`, `date-fns`
   - Forms/Validation (Step 8): `react-hook-form`, `zod`

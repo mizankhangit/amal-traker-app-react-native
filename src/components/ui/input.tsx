@@ -14,7 +14,7 @@ export function Input({
     <TextInput
       placeholderTextColor={placeholderTextColor ?? colors.mutedForeground}
       className={cn(
-        'min-h-control rounded-control border border-input bg-card px-4 py-3 text-body text-foreground',
+        'min-h-control rounded-control border border-input bg-card px-4 py-3 font-ui-regular text-body text-foreground',
         className
       )}
       {...props}

@@ -1,4 +1,5 @@
 import { BarChart3, Flame } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -15,8 +16,12 @@ import {
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useSectionEnter } from '@/hooks/use-section-enter';
+import { normalizeLanguage } from '@/i18n';
+import { formatNumber } from '@/lib/format';
 
 export default function StatsScreen() {
+  const { t, i18n } = useTranslation();
+  const language = normalizeLanguage(i18n.language);
   const enterHeader = useSectionEnter(0);
   const enterOverview = useSectionEnter(1);
 
@@ -24,11 +29,13 @@ export default function StatsScreen() {
     <ScreenContainer>
       <Animated.View entering={enterHeader}>
         <ScreenHeader
-          title="Stats"
-          subtitle="Streaks & Monthly Progress"
+          title={t('stats.title')}
+          subtitle={t('stats.subtitle')}
           rightAction={
             <Badge variant="muted">
-              <Text>Step 10</Text>
+              <Text>
+                {t('common.stepBadge', { step: formatNumber(10, language) })}
+              </Text>
             </Badge>
           }
         />
@@ -36,7 +43,7 @@ export default function StatsScreen() {
 
       <Animated.View entering={enterOverview}>
         <Section>
-          <SectionHeader title="Overview" />
+          <SectionHeader title={t('stats.overviewSection')} />
           <Card className="items-center py-10">
             <View className="mb-4 h-16 w-16 items-center justify-center rounded-pill bg-accent">
               <Icon as={BarChart3} size="xl" color="accentForeground" />
@@ -44,11 +51,13 @@ export default function StatsScreen() {
             <CardHeader className="items-center">
               <Badge variant="gold" className="self-center">
                 <Icon as={Flame} size="xs" color="gold" />
-                <Text numeric>0 Day Streak</Text>
+                <Text numeric>
+                  {t('stats.streakBadge', { count: formatNumber(0, language) })}
+                </Text>
               </Badge>
-              <CardTitle>Calendar Heatmap & Charts</CardTitle>
+              <CardTitle>{t('stats.cardTitle')}</CardTitle>
               <CardDescription className="text-center">
-                Weekly summaries, streaks, and monthly insights will connect to SQLite in Step 10.
+                {t('stats.cardDescription', { step: formatNumber(10, language) })}
               </CardDescription>
             </CardHeader>
           </Card>

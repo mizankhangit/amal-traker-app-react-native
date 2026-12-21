@@ -34,7 +34,7 @@ export const buttonVariants = cva(
   }
 );
 
-export const buttonTextVariants = cva('font-semibold text-body', {
+export const buttonTextVariants = cva('font-ui-semibold text-body', {
   variants: {
     variant: {
       default: 'text-primary-foreground',
@@ -46,8 +46,8 @@ export const buttonTextVariants = cva('font-semibold text-body', {
     },
     size: {
       default: 'text-body',
-      sm: 'text-caption font-semibold',
-      lg: 'text-card-title',
+      sm: 'text-caption font-ui-semibold',
+      lg: 'text-card-title font-ui-semibold',
       icon: 'text-body',
     },
   },

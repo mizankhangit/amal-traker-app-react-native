@@ -5,17 +5,17 @@ import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 
 import { cn } from '@/lib/utils';
 
-export const textVariants = cva('text-foreground', {
+export const textVariants = cva('font-ui-regular text-foreground', {
   variants: {
     variant: {
-      default: 'text-body font-normal',
-      display: 'text-display font-bold tracking-tight',
-      title: 'text-title font-bold tracking-tight',
-      section: 'text-section font-semibold',
-      cardTitle: 'text-card-title font-semibold',
-      muted: 'text-body font-normal text-muted-foreground',
-      caption: 'text-caption font-medium text-muted-foreground',
-      label: 'text-caption font-semibold uppercase tracking-wider text-muted-foreground',
+      default: 'text-body font-ui-regular',
+      display: 'text-display font-ui-bold tracking-tight',
+      title: 'text-title font-ui-bold tracking-tight',
+      section: 'text-section font-ui-semibold',
+      cardTitle: 'text-card-title font-ui-semibold',
+      muted: 'text-body font-ui-regular text-muted-foreground',
+      caption: 'text-caption font-ui-medium text-muted-foreground',
+      label: 'text-caption font-ui-semibold uppercase tracking-wider text-muted-foreground',
     },
     numeric: {
       true: 'tabular-nums',

@@ -5,14 +5,16 @@ import {
   CircleDot,
   Settings,
 } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AnimatedTabIcon } from '@/components/layout/animated-tab-icon';
-import { LAYOUT } from '@/constants/theme';
+import { FONT_FAMILY, LAYOUT } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 
 export default function TabsLayout() {
   const { colors } = useAppTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const paddingBottom = Math.max(insets.bottom, LAYOUT.tabBarMinPaddingBottom);
 
@@ -24,8 +26,8 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.mutedForeground,
         tabBarLabelStyle: {
+          fontFamily: FONT_FAMILY.semibold,
           fontSize: LAYOUT.tabBarLabelSize,
-          fontWeight: '600',
           marginTop: LAYOUT.tabBarLabelMarginTop,
         },
         tabBarStyle: {
@@ -42,7 +44,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Today',
+          title: t('tabs.today'),
           tabBarIcon: ({ focused }) => (
             <AnimatedTabIcon icon={CalendarCheck2} focused={focused} />
           ),
@@ -51,7 +53,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="tasbih"
         options={{
-          title: 'Tasbih',
+          title: t('tabs.tasbih'),
           tabBarIcon: ({ focused }) => (
             <AnimatedTabIcon icon={CircleDot} focused={focused} />
           ),
@@ -60,7 +62,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="stats"
         options={{
-          title: 'Stats',
+          title: t('tabs.stats'),
           tabBarIcon: ({ focused }) => (
             <AnimatedTabIcon icon={BarChart3} focused={focused} />
           ),
@@ -69,7 +71,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
+          title: t('tabs.settings'),
           tabBarIcon: ({ focused }) => (
             <AnimatedTabIcon icon={Settings} focused={focused} />
           ),
