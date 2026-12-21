@@ -3,7 +3,10 @@
     "appName": "Amal Tracker",
     "appSubtitle": "আমল ট্র্যাকার",
     "close": "Close",
-    "stepBadge": "Step {{step}}"
+    "retry": "Try Again",
+    "stepBadge": "Step {{step}}",
+    "dbErrorTitle": "Could not open local database",
+    "dbErrorDescription": "Please try again. Your data stays on this device."
   },
   "tabs": {
     "today": "Today",
@@ -58,9 +61,13 @@
     "languageSection": "Language",
     "languageTitle": "App Language",
     "languageDescription": "Switch instantly between Bangla and English",
-    "languagePersistenceNote": "Saving your language after restart connects in Step {{step}}.",
+    "languagePersistenceNote": "Saved automatically on this device.",
     "languageBangla": "বাংলা",
     "languageEnglish": "English",
+    "storageSection": "Local Storage",
+    "storageTitle": "Offline Database",
+    "storageReadyBadge": "Ready",
+    "storageSummary": "{{amals}} amals · {{tasbihs}} tasbih items stored in SQLite.",
     "comingNextSection": "Coming Next",
     "cityTitle": "City & Prayer Method",
     "cityDescription": "Offline prayer times & Hijri offset",

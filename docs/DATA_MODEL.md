@@ -1,6 +1,6 @@
 # Data Model — Amal Tracker
 
-> **Status:** **Planned Specification** (not yet implemented). Tables and stores will be created in **Step 5**; backup format will be implemented in **Step 12**.
+> **Status:** SQLite tables, migrations, seed defaults, and `AsyncStorage` preferences are **Implemented (Step 5)**. JSON Backup/Restore envelope remains **Planned (Step 12)**.
 
 ## 1. Conventions
 

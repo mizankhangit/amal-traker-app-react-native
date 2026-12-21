@@ -3,7 +3,10 @@
     "appName": "আমল ট্র্যাকার",
     "appSubtitle": "Amal Tracker",
     "close": "বন্ধ করুন",
-    "stepBadge": "ধাপ {{step}}"
+    "retry": "আবার চেষ্টা করুন",
+    "stepBadge": "ধাপ {{step}}",
+    "dbErrorTitle": "লোকাল ডেটাবেজ খোলা যায়নি",
+    "dbErrorDescription": "অনুগ্রহ করে আবার চেষ্টা করুন। আপনার সব ডেটা এই ডিভাইসেই থাকে।"
   },
   "tabs": {
     "today": "আজ",
@@ -58,9 +61,13 @@
     "languageSection": "ভাষা",
     "languageTitle": "অ্যাপের ভাষা",
     "languageDescription": "সাথে সাথে বাংলা ও ইংরেজির মধ্যে পরিবর্তন করুন",
-    "languagePersistenceNote": "অ্যাপ বন্ধ করে খুললেও ভাষা মনে রাখা ধাপ {{step}}-এ যুক্ত হবে।",
+    "languagePersistenceNote": "এই ডিভাইসে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।",
     "languageBangla": "বাংলা",
     "languageEnglish": "English",
+    "storageSection": "লোকাল স্টোরেজ",
+    "storageTitle": "অফলাইন ডেটাবেজ",
+    "storageReadyBadge": "প্রস্তুত",
+    "storageSummary": "SQLite-এ {{amals}}টি আমল · {{tasbihs}}টি তসবিহ সংরক্ষিত আছে।",
     "comingNextSection": "পরবর্তীতে আসছে",
     "cityTitle": "শহর ও নামাজের পদ্ধতি",
     "cityDescription": "অফলাইন নামাজের সময় ও হিজরি অ্যাডজাস্টমেন্ট",

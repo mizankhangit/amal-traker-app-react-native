@@ -36,9 +36,13 @@
       [
         "expo-localization",
         {
-          "supportedLocales": ["en", "bn"]
+          "supportedLocales": [
+            "en",
+            "bn"
+          ]
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -3,20 +3,21 @@ import { View } from 'react-native';
 
 import { AnimatedPressable } from '@/components/ui/animated-pressable';
 import { Text } from '@/components/ui/text';
-import {
-  changeAppLanguage,
-  normalizeLanguage,
-  type AppLanguage,
-} from '@/i18n';
+import { normalizeLanguage, type AppLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
+import { useSettingsStore } from '@/store/use-settings-store';
 
-const LANGUAGE_OPTIONS: { code: AppLanguage; labelKey: 'settings.languageBangla' | 'settings.languageEnglish' }[] = [
+const LANGUAGE_OPTIONS: {
+  code: AppLanguage;
+  labelKey: 'settings.languageBangla' | 'settings.languageEnglish';
+}[] = [
   { code: 'bn', labelKey: 'settings.languageBangla' },
   { code: 'en', labelKey: 'settings.languageEnglish' },
 ];
 
 export function LanguageToggle() {
   const { t, i18n } = useTranslation();
+  const setLanguage = useSettingsStore((state) => state.setLanguage);
   const currentLanguage = normalizeLanguage(i18n.language);
 
   return (
@@ -34,11 +35,13 @@ export function LanguageToggle() {
             accessibilityState={{ checked: selected }}
             accessibilityLabel={t(option.labelKey)}
             onPress={() => {
-              void changeAppLanguage(option.code);
+              void setLanguage(option.code);
             }}
             className={cn(
               'min-h-touch flex-1 items-center justify-center rounded-pill border px-4 py-2',
-              selected ? 'border-border bg-card' : 'border-transparent bg-transparent'
+              selected
+                ? 'border-border bg-card'
+                : 'border-transparent bg-transparent'
             )}
           >
             <Text

@@ -1,5 +1,6 @@
 import {
   Bell,
+  Database,
   Download,
   Globe,
   MapPin,
@@ -23,6 +24,8 @@ import { useAppTheme } from '@/hooks/use-app-theme';
 import { useSectionEnter } from '@/hooks/use-section-enter';
 import { normalizeLanguage } from '@/i18n';
 import { formatNumber } from '@/lib/format';
+import { useAppDataStore } from '@/store/use-app-data-store';
+import { useSettingsStore } from '@/store/use-settings-store';
 
 interface PlannedRowProps {
   icon: IconProps['as'];
@@ -51,13 +54,25 @@ function PlannedSettingRow({ icon, title, description, step }: PlannedRowProps) 
 }
 
 export default function SettingsScreen() {
-  const { isDark, toggleColorScheme } = useAppTheme();
+  const { isDark, setColorScheme } = useAppTheme();
   const { t, i18n } = useTranslation();
+  const setTheme = useSettingsStore((state) => state.setTheme);
+  const amalsCount = useAppDataStore((state) => state.amals.length);
+  const tasbihCount = useAppDataStore((state) => state.tasbihItems.length);
+  const isDbReady = useAppDataStore((state) => state.isDbReady);
   const language = normalizeLanguage(i18n.language);
+
   const enterHeader = useSectionEnter(0);
   const enterAppearance = useSectionEnter(1);
   const enterLanguage = useSectionEnter(2);
-  const enterUpcoming = useSectionEnter(3);
+  const enterStorage = useSectionEnter(3);
+  const enterUpcoming = useSectionEnter(4);
+
+  function handleThemeToggle(nextIsDark: boolean) {
+    const nextTheme = nextIsDark ? 'dark' : 'light';
+    setColorScheme(nextTheme);
+    void setTheme(nextTheme);
+  }
 
   return (
     <ScreenContainer>
@@ -96,7 +111,7 @@ export default function SettingsScreen() {
               </View>
               <Switch
                 checked={isDark}
-                onCheckedChange={toggleColorScheme}
+                onCheckedChange={handleThemeToggle}
                 accessibilityLabel={t('settings.toggleDarkModeLabel')}
               />
             </View>
@@ -120,11 +135,36 @@ export default function SettingsScreen() {
               </View>
             </View>
             <LanguageToggle />
-            <Text variant="caption">
-              {t('settings.languagePersistenceNote', {
-                step: formatNumber(5, language),
-              })}
-            </Text>
+            <Text variant="caption">{t('settings.languagePersistenceNote')}</Text>
+          </Card>
+        </Section>
+      </Animated.View>
+
+      <Animated.View entering={enterStorage}>
+        <Section>
+          <SectionHeader title={t('settings.storageSection')} />
+          <Card>
+            <View className="flex-row items-center justify-between gap-3">
+              <View className="flex-1 flex-row items-center gap-3">
+                <View className="h-10 w-10 items-center justify-center rounded-pill bg-accent">
+                  <Icon as={Database} size="md" color="accentForeground" />
+                </View>
+                <View className="flex-1 gap-0.5">
+                  <CardTitle>{t('settings.storageTitle')}</CardTitle>
+                  <CardDescription>
+                    {t('settings.storageSummary', {
+                      amals: formatNumber(amalsCount, language),
+                      tasbihs: formatNumber(tasbihCount, language),
+                    })}
+                  </CardDescription>
+                </View>
+              </View>
+              {isDbReady ? (
+                <Badge variant="performed">
+                  <Text>{t('settings.storageReadyBadge')}</Text>
+                </Badge>
+              ) : null}
+            </View>
           </Card>
         </Section>
       </Animated.View>
