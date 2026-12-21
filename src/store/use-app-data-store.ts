@@ -6,19 +6,26 @@ import {
   createAmal as createAmalRow,
   createTasbihItem as createTasbihRow,
   deleteSalahLog,
+  exportDatabaseTables,
   getAmalLogsByDate,
+  getAmalLogsInRange,
   getSalahLogsByDate,
+  getSalahLogsInRange,
   getTasbihLogsByDate,
+  getTasbihLogsInRange,
   initDatabase,
   listActiveAmals,
   listActiveTasbihItems,
   resetDatabaseData,
+  restoreDatabaseTables,
   updateAmal as updateAmalRow,
   upsertAmalLog,
   upsertSalahLog,
   upsertTasbihLog,
+  type DatabaseBackupPayload,
 } from '@/db';
 import { getTodayDateKey } from '@/lib/date';
+import type { BackupData } from '@/types/backup.types';
 import type {
   Amal,
   AmalInput,
@@ -31,11 +38,18 @@ import type {
   TasbihLog,
 } from '@/types/amal.types';
 
+export interface StatsRangeData {
+  salahLogs: SalahLog[];
+  amalLogs: AmalLog[];
+  tasbihLogs: TasbihLog[];
+}
+
 interface AppDataState {
   isDbReady: boolean;
   isLoading: boolean;
   dbError: boolean;
   selectedDate: string;
+  statsVersion: number;
   amals: Amal[];
   tasbihItems: TasbihItem[];
   salahLogs: SalahLog[];
@@ -43,6 +57,7 @@ interface AppDataState {
   tasbihLogs: TasbihLog[];
   bootstrap: () => Promise<void>;
   loadDayData: (date: string) => Promise<void>;
+  loadStatsRange: (startDate: string, endDate: string) => Promise<StatsRangeData>;
   setSelectedDate: (date: string) => Promise<void>;
   setSalahStatus: (prayer: SalahPrayer, status: SalahStatus) => Promise<void>;
   clearSalahStatus: (prayer: SalahPrayer) => Promise<void>;
@@ -57,6 +72,8 @@ interface AppDataState {
     count: number,
     completedRounds: number
   ) => Promise<void>;
+  exportBackupData: () => Promise<DatabaseBackupPayload>;
+  restoreBackupData: (data: BackupData) => Promise<void>;
   resetAllData: () => Promise<void>;
 }
 
@@ -65,6 +82,7 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
   isLoading: false,
   dbError: false,
   selectedDate: getTodayDateKey(),
+  statsVersion: 0,
   amals: [],
   tasbihItems: [],
   salahLogs: [],
@@ -120,6 +138,15 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
     }
   },
 
+  loadStatsRange: async (startDate, endDate) => {
+    const [salahLogs, amalLogs, tasbihLogs] = await Promise.all([
+      getSalahLogsInRange(startDate, endDate),
+      getAmalLogsInRange(startDate, endDate),
+      getTasbihLogsInRange(startDate, endDate),
+    ]);
+    return { salahLogs, amalLogs, tasbihLogs };
+  },
+
   setSelectedDate: async (date) => {
     await get().loadDayData(date);
   },
@@ -128,7 +155,10 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
     const date = get().selectedDate;
     const saved = await upsertSalahLog(date, prayer, status);
     const others = get().salahLogs.filter((item) => item.prayer !== prayer);
-    set({ salahLogs: [...others, saved] });
+    set({
+      salahLogs: [...others, saved],
+      statsVersion: get().statsVersion + 1,
+    });
   },
 
   clearSalahStatus: async (prayer) => {
@@ -136,25 +166,30 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
     await deleteSalahLog(date, prayer);
     set({
       salahLogs: get().salahLogs.filter((item) => item.prayer !== prayer),
+      statsVersion: get().statsVersion + 1,
     });
   },
 
   addAmal: async (input) => {
     const created = await createAmalRow(input);
-    set({ amals: [...get().amals, created] });
+    set({
+      amals: [...get().amals, created],
+      statsVersion: get().statsVersion + 1,
+    });
     return created;
   },
 
   editAmal: async (id, input) => {
     await updateAmalRow(id, input);
     const amals = await listActiveAmals();
-    set({ amals });
+    set({ amals, statsVersion: get().statsVersion + 1 });
   },
 
   archiveAmal: async (id) => {
     await archiveAmalRow(id);
     set({
       amals: get().amals.filter((item) => item.id !== id),
+      statsVersion: get().statsVersion + 1,
     });
   },
 
@@ -162,7 +197,10 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
     const date = get().selectedDate;
     const saved = await upsertAmalLog(date, amalId, value, targetValue);
     const others = get().amalLogs.filter((item) => item.amalId !== amalId);
-    set({ amalLogs: [...others, saved] });
+    set({
+      amalLogs: [...others, saved],
+      statsVersion: get().statsVersion + 1,
+    });
   },
 
   addTasbihItem: async (input) => {
@@ -184,7 +222,34 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
     const others = get().tasbihLogs.filter(
       (item) => item.tasbihId !== tasbihId
     );
-    set({ tasbihLogs: [...others, saved] });
+    set({
+      tasbihLogs: [...others, saved],
+      statsVersion: get().statsVersion + 1,
+    });
+  },
+
+  exportBackupData: async () => exportDatabaseTables(),
+
+  restoreBackupData: async (data) => {
+    await restoreDatabaseTables(data);
+    const date = get().selectedDate;
+    const [amals, tasbihItems, salahLogs, amalLogs, tasbihLogs] =
+      await Promise.all([
+        listActiveAmals(),
+        listActiveTasbihItems(),
+        getSalahLogsByDate(date),
+        getAmalLogsByDate(date),
+        getTasbihLogsByDate(date),
+      ]);
+    set({
+      amals,
+      tasbihItems,
+      salahLogs,
+      amalLogs,
+      tasbihLogs,
+      statsVersion: get().statsVersion + 1,
+      dbError: false,
+    });
   },
 
   resetAllData: async () => {
@@ -201,6 +266,7 @@ export const useAppDataStore = create<AppDataState>((set, get) => ({
       salahLogs: [],
       amalLogs: [],
       tasbihLogs: [],
+      statsVersion: get().statsVersion + 1,
       dbError: false,
     });
   },

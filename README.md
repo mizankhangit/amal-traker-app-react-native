@@ -6,7 +6,7 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 - **Bilingual** — Bangla (`bn`) and English (`en`) support (planned in Step 4).
 - **Step-by-step & AI-native** — documented so both human developers and any AI coding agent can pick up work cleanly.
 
-> **Current Status:** Step 5 of 12 complete (SQLite schema + seeded defaults, Zod-validated AsyncStorage preferences, Zustand stores, persistent language & theme). Next: **Step 6 — Offline Prayer Times & Hijri Date Utility**. See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Current Status:** ✅ **All 12 MVP steps complete!** Offline-first Islamic Amal Tracker ready for testing on Expo Go / device. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ---
 
@@ -33,11 +33,11 @@ An offline-first, privacy-focused **Islamic Amal Tracker** mobile application bu
 | Styling & UI | NativeWind v4 + React Native Reusables + `lucide-react-native` + `react-native-svg` | Installed (Step 2) |
 | i18n & Fonts | `i18next` + `react-i18next` + `expo-localization` + Hind Siliguri | Installed (Step 4) |
 | Local Data | `expo-sqlite` + `AsyncStorage` + `zustand` + `zod` | Installed (Step 5) |
-| Prayer & Date | `adhan` + `date-fns` | Planned (Step 6) |
-| Forms & Validation | `react-hook-form` + `zod` | Planned (Step 8) |
-| Tasbih & Charts | `expo-haptics`, `react-native-svg`, charting lib | Planned (Steps 9–10) |
-| Notifications | `expo-notifications` | Planned (Step 11) |
-| Backup & Lock | `expo-file-system`, `expo-sharing`, `expo-document-picker`, optional `expo-local-authentication` | Planned (Step 12) |
+| Prayer & Date | `adhan` + `date-fns` + offline Hijri converter | Installed (Step 6) |
+| Forms & Validation | `react-hook-form` + `@hookform/resolvers` (v7) + `zod` (v4) | Installed (Step 8) |
+| Tasbih & Charts | `expo-haptics` + `react-native-svg` (progress ring & 7/30-day bar chart) | Installed (Steps 9–10) |
+| Notifications | `expo-notifications` (offline local triggers only) | Installed (Step 11) |
+| Backup & Lock | `expo-file-system` + `expo-sharing` + `expo-document-picker` + `expo-local-authentication` | Installed (Step 12) |
 
 ---
 

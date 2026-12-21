@@ -15,11 +15,53 @@
     "settings": "সেটিংস"
   },
   "salah": {
+    "names": {
+      "fajr": "ফজর",
+      "sunrise": "সূর্যোদয়",
+      "dhuhr": "যোহর",
+      "asr": "আসর",
+      "maghrib": "মাগরিব",
+      "isha": "ইশা",
+      "tahajjud": "তাহাজ্জুদ",
+      "ishraq": "ইশরাক",
+      "chasht": "চাশত (দুহা)",
+      "awwabin": "আওয়াবীন",
+      "witr": "বিতর"
+    },
     "status": {
       "jamat": "জামাতে",
       "performed": "আদায়",
       "qaza": "কাজা",
-      "missed": "মিস"
+      "missed": "মিস",
+      "notLogged": "অনির্ধারিত"
+    },
+    "optionalTitle": "নফল ও সুন্নাহ",
+    "optionalCount": "{{done}}/{{total}} সম্পন্ন",
+    "fardCount": "{{done}}/{{total}}",
+    "toggleOptionalLabel": "{{prayer}} পরিবর্তন করুন"
+  },
+  "dateSwitcher": {
+    "today": "আজ",
+    "yesterday": "গতকাল",
+    "previousDay": "আগের দিন",
+    "nextDay": "পরের দিন",
+    "jumpToToday": "আজে ফিরুন"
+  },
+  "hijri": {
+    "suffix": "হিজরি",
+    "months": {
+      "1": "মুহাররম",
+      "2": "সফর",
+      "3": "রবিউল আউয়াল",
+      "4": "রবিউস সানি",
+      "5": "জমাদিউল আউয়াল",
+      "6": "জমাদিউস সানি",
+      "7": "রজব",
+      "8": "শাবান",
+      "9": "রমজান",
+      "10": "শাওয়াল",
+      "11": "জিলকদ",
+      "12": "জিলহজ"
     }
   },
   "today": {
@@ -28,6 +70,15 @@
     "addAmalLabel": "নতুন আমল যোগ করুন",
     "prayerCardTitle": "হিজরি তারিখ ও পরবর্তী ওয়াক্ত",
     "prayerCardDescription": "অফলাইন নামাজের সময়সূচি ও লাইভ কাউন্টডাউন এখানে দেখাবে।",
+    "nextPrayerLabel": "পরবর্তী ওয়াক্ত",
+    "tomorrowLabel": "আগামীকাল",
+    "sunriseLabel": "সূর্যোদয়",
+    "startsIn": "বাকি সময়",
+    "progressTitle": "আজকের অগ্রগতি",
+    "progressSalah": "নামাজ",
+    "progressAmal": "আমল",
+    "progressZikr": "যিকির",
+    "viewStats": "হিসাব দেখুন",
     "salahSection": "দৈনিক নামাজ",
     "salahDescription": "পাঁচ ওয়াক্ত ফরজ ও ঐচ্ছিক নফল নামাজ ট্র্যাকিং ধাপ {{step}}-এ যুক্ত হবে।",
     "amalSection": "দৈনিক আমল",
@@ -38,16 +89,61 @@
   "tasbih": {
     "title": "তসবিহ",
     "subtitle": "ডিজিটাল যিকির কাউন্টার",
-    "cardTitle": "ডিজিটাল তসবিহ আসছে",
-    "cardDescription": "স্মুথ প্রোগ্রেস রিং, হ্যাপটিক ভাইব্রেশন, প্রিসেট ও দৈনিক হিস্ট্রি ধাপ {{step}}-এ যুক্ত হবে।"
+    "tapHint": "গুনতে বৃত্তের যেকোনো জায়গায় ট্যাপ করুন",
+    "ofTarget": "লক্ষ্য {{target}}",
+    "roundComplete": "{{count}} রাউন্ড সম্পন্ন",
+    "roundsLabel": "রাউন্ড",
+    "targetLabel": "লক্ষ্য",
+    "todayTotalLabel": "আজকের মোট",
+    "allTodayTotal": "আজকের সর্বমোট যিকির: {{total}}",
+    "undo": "এক ধাপ পেছান",
+    "reset": "রিসেট",
+    "resetConfirmTitle": "এই যিকিরের আজকের হিসাব রিসেট করবেন?",
+    "resetConfirmDescription": "আজকের কাউন্ট ও রাউন্ড ০ হয়ে যাবে।",
+    "resetConfirmAction": "রিসেট করুন",
+    "cancel": "বাতিল",
+    "hapticsOn": "ভাইব্রেশন চালু",
+    "hapticsOff": "ভাইব্রেশন বন্ধ",
+    "addCustomLabel": "কাস্টম যিকির যোগ করুন",
+    "customFormTitle": "কাস্টম যিকির",
+    "customTitleLabel": "যিকিরের নাম",
+    "customTitlePlaceholder": "যেমন: সুবহানাল্লাহি ওয়া বিহামদিহি",
+    "customArabicLabel": "আরবি লেখা (ঐচ্ছিক)",
+    "customArabicPlaceholder": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+    "customTargetLabel": "প্রতি রাউন্ডের লক্ষ্য",
+    "saveZikr": "যিকির সেভ করুন",
+    "archiveZikr": "কাস্টম যিকির সরান",
+    "titleRequired": "অনুগ্রহ করে যিকিরের নাম লিখুন।",
+    "targetInvalid": "{{min}} থেকে {{max}}-এর মধ্যে পূর্ণ সংখ্যা লিখুন।"
   },
   "stats": {
     "title": "হিসাব",
     "subtitle": "স্ট্রিক ও মাসিক অগ্রগতি",
-    "overviewSection": "সংক্ষিপ্ত চিত্র",
-    "streakBadge": "{{count}} দিনের স্ট্রিক",
-    "cardTitle": "ক্যালেন্ডার হিটম্যাপ ও চার্ট",
-    "cardDescription": "সাপ্তাহিক সারসংক্ষেপ, স্ট্রিক ও মাসিক রিপোর্ট ধাপ {{step}}-এ SQLite-এর সাথে যুক্ত হবে।"
+    "currentStreak": "বর্তমান স্ট্রিক",
+    "bestStreak": "সর্বোচ্চ স্ট্রিক",
+    "daysCount": "{{count}} দিন",
+    "avgCompletion": "গড় স্কোর",
+    "prayersLogged": "ফরজ নামাজ",
+    "totalZikr": "মোট যিকির",
+    "trendSection": "অগ্রগতির ধারা",
+    "range7": "৭ দিন",
+    "range30": "৩০ দিন",
+    "calendarSection": "মাসিক হিটম্যাপ",
+    "prevMonth": "আগের মাস",
+    "nextMonth": "পরের মাস",
+    "less": "কম",
+    "more": "বেশি",
+    "tapDayHint": "বিস্তারিত দেখতে যেকোনো দিনে ট্যাপ করুন।",
+    "dayBreakdown": "{{salah}}/৫ নামাজ · {{amal}}/{{amalTotal}} আমল · {{zikr}} যিকির",
+    "weekdays": {
+      "0": "র",
+      "1": "সো",
+      "2": "ম",
+      "3": "বু",
+      "4": "বৃ",
+      "5": "শু",
+      "6": "শ"
+    }
   },
   "settings": {
     "title": "সেটিংস",
@@ -68,6 +164,23 @@
     "storageTitle": "অফলাইন ডেটাবেজ",
     "storageReadyBadge": "প্রস্তুত",
     "storageSummary": "SQLite-এ {{amals}}টি আমল · {{tasbihs}}টি তসবিহ সংরক্ষিত আছে।",
+    "prayerSection": "নামাজের সময় ও হিজরি",
+    "cityLabel": "শহর",
+    "madhabLabel": "আসর মাজহাব",
+    "madhabHanafi": "হানাফি",
+    "madhabShafi": "শাফেয়ী / সাধারণ",
+    "methodLabel": "গণনা পদ্ধতি",
+    "methods": {
+      "karachi": "করাচি",
+      "mwl": "MWL",
+      "isna": "ISNA",
+      "egypt": "মিশরীয়",
+      "umm_al_qura": "উম্মুল কুরা"
+    },
+    "hijriOffsetLabel": "হিজরি তারিখ অ্যাডজাস্টমেন্ট",
+    "hijriOffsetHint": "স্থানীয় চাঁদ দেখার সাথে মিলাতে -২ থেকে +২ দিন পরিবর্তন করুন।",
+    "showOptionalTitle": "নফল ও সুন্নাহ নামাজ",
+    "showOptionalDescription": "আজ স্ক্রিনে তাহাজ্জুদ, ইশরাক, চাশত, আওয়াবীন ও বিতর দেখান",
     "comingNextSection": "পরবর্তীতে আসছে",
     "cityTitle": "শহর ও নামাজের পদ্ধতি",
     "cityDescription": "অফলাইন নামাজের সময় ও হিজরি অ্যাডজাস্টমেন্ট",
@@ -76,11 +189,126 @@
     "backupTitle": "ব্যাকআপ ও রিস্টোর",
     "backupDescription": "ডিভাইসে JSON এক্সপোর্ট ও ইমপোর্ট"
   },
+  "amal": {
+    "countBadge": "{{done}}/{{total}}",
+    "progressOf": "{{value}} / {{target}}",
+    "editLabel": "{{title}} সম্পাদনা করুন",
+    "toggleLabel": "{{title}} পরিবর্তন করুন",
+    "incrementLabel": "{{title}} বাড়ান",
+    "decrementLabel": "{{title}} কমান",
+    "emptyTitle": "এখনো কোনো দৈনিক আমল নেই",
+    "emptyDescription": "নিয়মিত আমল ট্র্যাক করতে নতুন একটি কাস্টম আমল যোগ করুন।",
+    "addButton": "আমল যোগ করুন",
+    "categories": {
+      "quran": "কুরআন",
+      "zikr": "যিকির",
+      "charity": "সদকা",
+      "fasting": "রোজা",
+      "sunnah": "সুন্নাহ",
+      "custom": "কাস্টম"
+    },
+    "types": {
+      "checkbox": "হ্যাঁ / না",
+      "counter": "কাউন্টার লক্ষ্য"
+    }
+  },
+  "reminders": {
+    "sectionTitle": "রিমাইন্ডার",
+    "cardTitle": "দৈনিক অফলাইন রিমাইন্ডার",
+    "cardDescription": "আপনার ফোনেই অফলাইনে শিডিউল হয়, কোনো ইন্টারনেট লাগে না।",
+    "permissionDenied": "নোটিফিকেশন বন্ধ আছে। ফোনের সেটিংস থেকে নোটিফিকেশন অনুমতি দিন।",
+    "earlierLabel": "১৫ মিনিট আগে",
+    "laterLabel": "১৫ মিনিট পরে",
+    "stepMinutes": "{{count}} মি",
+    "sendTest": "টেস্ট রিমাইন্ডার পাঠান",
+    "testScheduled": "২ সেকেন্ডের মধ্যে টেস্ট রিমাইন্ডার আসবে।",
+    "testTitle": "আমল ট্র্যাকার রিমাইন্ডার",
+    "testBody": "আপনার ডিভাইসে লোকাল নোটিফিকেশন সুন্দরভাবে কাজ করছে।",
+    "items": {
+      "morning_zikr": {
+        "title": "সকালের যিকির",
+        "body": "শান্ত মনে সকালের যিকির ও দোয়া পাঠ করুন।"
+      },
+      "quran": {
+        "title": "কুরআন তিলাওয়াত",
+        "body": "আজকের নির্ধারিত কুরআন তিলাওয়াত সম্পন্ন করুন।"
+      },
+      "evening_zikr": {
+        "title": "সন্ধ্যার যিকির",
+        "body": "সন্ধ্যার যিকির ও শুকরিয়ার সাথে দিনটি শেষ করুন।"
+      },
+      "muhasabah": {
+        "title": "রাতের আত্মসমালোচনা",
+        "body": "ঘুমানোর আগে আজকের নামাজ ও আমল দেখে নিন।"
+      }
+    }
+  },
+  "privacy": {
+    "sectionTitle": "প্রাইভেসি",
+    "title": "অ্যাপ লক",
+    "description": "অ্যাপ খোলার সময় ফিঙ্গারপ্রিন্ট, ফেস আইডি বা পিন চাইবে",
+    "promptMessage": "আমল ট্র্যাকার আনলক করুন",
+    "cancelLabel": "বাতিল",
+    "lockScreenTitle": "আমল ট্র্যাকার লক করা আছে",
+    "lockScreenDescription": "আপনার ব্যক্তিগত আমলের হিসাব দেখতে আনলক করুন।",
+    "unlockButton": "আনলক করুন",
+    "unavailableNotice": "এই ডিভাইসে বায়োমেট্রিক বা স্ক্রিন লক সেট করা নেই।",
+    "authFailedNotice": "যাচাইকরণ বাতিল হয়েছে বা সফল হয়নি।"
+  },
+  "backup": {
+    "sectionTitle": "ব্যাকআপ ও ডেটা",
+    "cardTitle": "অফলাইন JSON ব্যাকআপ",
+    "cardDescription": "আপনার সব হিস্ট্রি JSON ফাইলে সংরক্ষণ করুন বা অন্য ফোনে রিস্টোর করুন।",
+    "shareTitle": "আমল ট্র্যাকার ব্যাকআপ এক্সপোর্ট",
+    "exportButton": "ব্যাকআপ এক্সপোর্ট (JSON)",
+    "importButton": "ব্যাকআপ থেকে রিস্টোর",
+    "exportSuccess": "ব্যাকআপ ফাইল সেভ বা শেয়ার করার জন্য প্রস্তুত।",
+    "exportError": "ব্যাকআপ ফাইল তৈরি করা যায়নি।",
+    "sharingUnavailable": "এই ডিভাইসে শেয়ারিং সুবিধা পাওয়া যায়নি।",
+    "errorTooLarge": "ফাইলটি ৫ MB নিরাপত্তার সীমার চেয়ে বড়।",
+    "errorUnsupportedVersion": "এই ব্যাকআপ ভার্সনটি সমর্থিত নয়।",
+    "errorInvalidFormat": "এটি সঠিক আমল ট্র্যাকার ব্যাকআপ ফাইল নয়।",
+    "errorReadFailed": "নির্বাচিত ফাইলটি পড়া যায়নি।",
+    "restoreConfirmTitle": "এই ব্যাকআপটি রিস্টোর করবেন?",
+    "restoreConfirmSummary": "ফাইল: {{file}} · {{salah}}টি নামাজ · {{amals}}টি আমল · {{tasbih}}টি তসবিহ লগ। বর্তমান ডেটা প্রতিস্থাপিত হবে।",
+    "restoreConfirmAction": "রিস্টোর করুন",
+    "restoreSuccess": "ব্যাকআপ নিরাপদে রিস্টোর হয়েছে।",
+    "restoreError": "রিস্টোর ব্যর্থ হয়েছে। আপনার আগের ডেটা নিরাপদে আছে।",
+    "resetButton": "সব ডেটা রিসেট করুন",
+    "resetConfirmTitle": "সব লোকাল ডেটা রিসেট করবেন?",
+    "resetConfirmDescription": "নামাজ, আমল, কাস্টম আইটেম, রিমাইন্ডার ও সব সেটিংস এই ডিভাইস থেকে মুছে যাবে।",
+    "resetConfirmAction": "রিসেট করুন",
+    "resetSuccess": "সব ডেটা ডিফল্ট অবস্থায় রিসেট হয়েছে।",
+    "resetError": "ডেটা রিসেট করা যায়নি।",
+    "cancel": "বাতিল"
+  },
   "amalModal": {
     "title": "নতুন আমল",
-    "subtitle": "মোডাল রাউট স্কেলেটন",
+    "editTitle": "আমল সম্পাদনা",
+    "subtitle": "অফলাইনে সংরক্ষিত দৈনিক আমল তৈরি করুন",
+    "editSubtitle": "আমল আপডেট বা তালিকা থেকে সরান",
     "closeLabel": "মোডাল বন্ধ করুন",
-    "cardTitle": "কাস্টম আমল ফর্ম",
-    "cardDescription": "React Hook Form + Zod ভ্যালিডেশন ও SQLite সেভ, এডিট ও আর্কাইভ সুবিধা ধাপ {{step}}-এ তৈরি হবে।"
+    "titleLabel": "আমলের নাম",
+    "titlePlaceholder": "যেমন: ঘুমানোর আগে সূরা মুলক",
+    "altTitleLabel": "{{lang}} নাম (ঐচ্ছিক)",
+    "altTitlePlaceholder": "ঐচ্ছিক অনুবাদ",
+    "categoryLabel": "ক্যাটাগরি",
+    "typeLabel": "ট্র্যাকিং ধরন",
+    "targetLabel": "দৈনিক লক্ষ্য",
+    "targetPlaceholder": "যেমন: ১০০",
+    "unitLabel": "একক (ঐচ্ছিক)",
+    "unitPlaceholder": "যেমন: পৃষ্ঠা, বার, মিনিট",
+    "saveAdd": "দৈনিক তালিকায় যোগ করুন",
+    "saveEdit": "পরিবর্তন সংরক্ষণ করুন",
+    "archiveButton": "আমল আর্কাইভ করুন",
+    "archiveConfirmTitle": "এই আমলটি আর্কাইভ করবেন?",
+    "archiveConfirmDescription": "দৈনিক তালিকা থেকে সরে যাবে, তবে আগের হিস্ট্রি ও রিপোর্ট নিরাপদে থাকবে।",
+    "archiveConfirmAction": "আর্কাইভ করুন",
+    "cancel": "বাতিল",
+    "errors": {
+      "titleRequired": "অনুগ্রহ করে আমলের নাম লিখুন।",
+      "targetInvalid": "{{min}} থেকে {{max}}-এর মধ্যে একটি পূর্ণ সংখ্যা লিখুন।",
+      "saveFailed": "সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+    }
   }
 }

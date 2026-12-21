@@ -136,6 +136,21 @@ export const LAYOUT = {
   tabBarBorderWidth: 1,
 } as const;
 
+export const TASBIH = {
+  ringSize: 248,
+  ringStrokeWidth: 12,
+  tapPulseScale: 0.96,
+  rippleStartScale: 0.88,
+  rippleEndScale: 1.12,
+  rippleDuration: 420,
+} as const;
+
+export const STATS = {
+  barChartHeight: 132,
+  barRadius: 6,
+  heatCellHeight: 38,
+} as const;
+
 export const MOTION = {
   pressScale: 0.97,
   iconActiveScale: 1.08,

@@ -3,6 +3,7 @@ import { seedDefaults } from '@/db/schema';
 
 export { initDatabase };
 export * from '@/db/amal-repo';
+export * from '@/db/backup-repo';
 export * from '@/db/salah-repo';
 export * from '@/db/tasbih-repo';
 

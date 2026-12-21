@@ -9,13 +9,13 @@ Amal Tracker is broken into **12 small, understandable steps**. Complete **one s
 | 3 | Navigation Skeleton (Bottom Tabs + Modal) | ✅ Done |
 | 4 | Multi-language Support (Bangla & English + Font) | ✅ Done |
 | 5 | Local Database & State Layer (SQLite + AsyncStorage + Zustand) | ✅ Done |
-| 6 | Offline Prayer Times & Hijri Date Utility | ⏳ Next |
-| 7 | Daily Salah Tracker (5 Fard + Optional Nafl) | Planned |
-| 8 | Daily Amal Checklist & Custom Amal CRUD | Planned |
-| 9 | Digital Tasbih Counter (Haptics, Ring & Animation) | Planned |
-| 10 | Today Progress Summary, Streaks & Stats Calendar | Planned |
-| 11 | Local Notifications / Reminders | Planned |
-| 12 | Backup/Restore, Settings Polish & Optional App Lock | Planned |
+| 6 | Offline Prayer Times & Hijri Date Utility | ✅ Done |
+| 7 | Daily Salah Tracker (5 Fard + Optional Nafl) | ✅ Done |
+| 8 | Daily Amal Checklist & Custom Amal CRUD | ✅ Done |
+| 9 | Digital Tasbih Counter (Haptics, Ring & Animation) | ✅ Done |
+| 10 | Today Progress Summary, Streaks & Stats Calendar | ✅ Done |
+| 11 | Local Notifications / Reminders | ✅ Done |
+| 12 | Backup/Restore, Settings Polish & Optional App Lock | ✅ Done |
 
 ---
 

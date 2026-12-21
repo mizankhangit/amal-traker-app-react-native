@@ -17,6 +17,7 @@ import { I18nextProvider, useTranslation } from 'react-i18next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ScreenContainer } from '@/components/layout/screen-container';
+import { AppLockGate } from '@/components/settings/app-lock-gate';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -29,9 +30,11 @@ import { Text } from '@/components/ui/text';
 import { NAV_THEME } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
 import i18n from '@/i18n';
+import { configureNotificationHandler } from '@/lib/notifications';
 import { useAppDataStore } from '@/store/use-app-data-store';
 import { useSettingsStore } from '@/store/use-settings-store';
 
+configureNotificationHandler();
 void SplashScreen.preventAutoHideAsync();
 
 function DatabaseErrorFallback({ onRetry }: { onRetry: () => void }) {
@@ -117,23 +120,25 @@ export default function RootLayout() {
               }}
             />
           ) : (
-            <Stack
-              screenOptions={{
-                headerShown: false,
-                contentStyle: {
-                  backgroundColor: NAV_THEME[mode].colors.background,
-                },
-              }}
-            >
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen
-                name="amal-modal"
-                options={{
-                  presentation: 'modal',
-                  animation: 'slide_from_bottom',
+            <AppLockGate>
+              <Stack
+                screenOptions={{
+                  headerShown: false,
+                  contentStyle: {
+                    backgroundColor: NAV_THEME[mode].colors.background,
+                  },
                 }}
-              />
-            </Stack>
+              >
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen
+                  name="amal-modal"
+                  options={{
+                    presentation: 'modal',
+                    animation: 'slide_from_bottom',
+                  }}
+                />
+              </Stack>
+            </AppLockGate>
           )}
           <PortalHost />
         </ThemeProvider>

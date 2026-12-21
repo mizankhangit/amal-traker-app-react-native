@@ -1,6 +1,6 @@
 # Data Model — Amal Tracker
 
-> **Status:** SQLite tables, migrations, seed defaults, and `AsyncStorage` preferences are **Implemented (Step 5)**. JSON Backup/Restore envelope remains **Planned (Step 12)**.
+> **Status:** **Implemented (Steps 5 & 12).** SQLite tables, migrations, seed defaults, `AsyncStorage` preferences, and Zod-validated JSON Backup/Restore envelope are all live.
 
 ## 1. Conventions
 

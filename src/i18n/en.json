@@ -15,11 +15,53 @@
     "settings": "Settings"
   },
   "salah": {
+    "names": {
+      "fajr": "Fajr",
+      "sunrise": "Sunrise",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha",
+      "tahajjud": "Tahajjud",
+      "ishraq": "Ishraq",
+      "chasht": "Chasht (Duha)",
+      "awwabin": "Awwabin",
+      "witr": "Witr"
+    },
     "status": {
       "jamat": "Jamat",
       "performed": "Performed",
       "qaza": "Qaza",
-      "missed": "Missed"
+      "missed": "Missed",
+      "notLogged": "Not logged"
+    },
+    "optionalTitle": "Optional & Sunnah",
+    "optionalCount": "{{done}}/{{total}} done",
+    "fardCount": "{{done}}/{{total}}",
+    "toggleOptionalLabel": "Toggle {{prayer}}"
+  },
+  "dateSwitcher": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "jumpToToday": "Back to Today"
+  },
+  "hijri": {
+    "suffix": "AH",
+    "months": {
+      "1": "Muharram",
+      "2": "Safar",
+      "3": "Rabi' al-Awwal",
+      "4": "Rabi' al-Thani",
+      "5": "Jumada al-Ula",
+      "6": "Jumada al-Thani",
+      "7": "Rajab",
+      "8": "Sha'ban",
+      "9": "Ramadan",
+      "10": "Shawwal",
+      "11": "Dhu al-Qi'dah",
+      "12": "Dhu al-Hijjah"
     }
   },
   "today": {
@@ -28,6 +70,15 @@
     "addAmalLabel": "Add custom amal",
     "prayerCardTitle": "Hijri Date & Next Prayer",
     "prayerCardDescription": "Offline prayer times and live countdown will appear here.",
+    "nextPrayerLabel": "Next Prayer",
+    "tomorrowLabel": "Tomorrow",
+    "sunriseLabel": "Sunrise",
+    "startsIn": "Starts in",
+    "progressTitle": "Daily Progress",
+    "progressSalah": "Salah",
+    "progressAmal": "Amal",
+    "progressZikr": "Zikr",
+    "viewStats": "View stats",
     "salahSection": "Daily Salah",
     "salahDescription": "Five daily prayers and optional Nafl tracking are ready for Step {{step}}.",
     "amalSection": "Daily Amal",
@@ -38,16 +89,61 @@
   "tasbih": {
     "title": "Tasbih",
     "subtitle": "Digital Zikr Counter",
-    "cardTitle": "Digital Tasbih Coming Soon",
-    "cardDescription": "Smooth progress ring, tactile haptics, presets, and daily history arrive in Step {{step}}."
+    "tapHint": "Tap anywhere inside the ring to count",
+    "ofTarget": "of {{target}}",
+    "roundComplete": "Round {{count}} complete",
+    "roundsLabel": "Rounds",
+    "targetLabel": "Target",
+    "todayTotalLabel": "Today Total",
+    "allTodayTotal": "All Zikr Today: {{total}}",
+    "undo": "Undo",
+    "reset": "Reset",
+    "resetConfirmTitle": "Reset today's count for this zikr?",
+    "resetConfirmDescription": "Current count and rounds for today will return to 0.",
+    "resetConfirmAction": "Reset",
+    "cancel": "Cancel",
+    "hapticsOn": "Vibration on",
+    "hapticsOff": "Vibration off",
+    "addCustomLabel": "Add custom zikr",
+    "customFormTitle": "Custom Zikr",
+    "customTitleLabel": "Zikr Name",
+    "customTitlePlaceholder": "e.g. SubhanAllahi wa bihamdihi",
+    "customArabicLabel": "Arabic Text (Optional)",
+    "customArabicPlaceholder": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+    "customTargetLabel": "Target per Round",
+    "saveZikr": "Save Zikr",
+    "archiveZikr": "Remove Custom Zikr",
+    "titleRequired": "Please enter a zikr name.",
+    "targetInvalid": "Enter a whole number between {{min}} and {{max}}."
   },
   "stats": {
     "title": "Stats",
     "subtitle": "Streaks & Monthly Progress",
-    "overviewSection": "Overview",
-    "streakBadge": "{{count}} Day Streak",
-    "cardTitle": "Calendar Heatmap & Charts",
-    "cardDescription": "Weekly summaries, streaks, and monthly insights will connect to SQLite in Step {{step}}."
+    "currentStreak": "Current Streak",
+    "bestStreak": "Best Streak",
+    "daysCount": "{{count}} days",
+    "avgCompletion": "Avg Score",
+    "prayersLogged": "Fard Prayed",
+    "totalZikr": "Total Zikr",
+    "trendSection": "Progress Trend",
+    "range7": "7 Days",
+    "range30": "30 Days",
+    "calendarSection": "Monthly Heatmap",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "less": "Less",
+    "more": "More",
+    "tapDayHint": "Tap a day to view its summary.",
+    "dayBreakdown": "{{salah}}/5 Salah · {{amal}}/{{amalTotal}} Amal · {{zikr}} Zikr",
+    "weekdays": {
+      "0": "S",
+      "1": "M",
+      "2": "T",
+      "3": "W",
+      "4": "T",
+      "5": "F",
+      "6": "S"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -68,6 +164,23 @@
     "storageTitle": "Offline Database",
     "storageReadyBadge": "Ready",
     "storageSummary": "{{amals}} amals · {{tasbihs}} tasbih items stored in SQLite.",
+    "prayerSection": "Prayer Times & Hijri",
+    "cityLabel": "City",
+    "madhabLabel": "Asr Madhab",
+    "madhabHanafi": "Hanafi",
+    "madhabShafi": "Shafi / Standard",
+    "methodLabel": "Calculation Method",
+    "methods": {
+      "karachi": "Karachi",
+      "mwl": "MWL",
+      "isna": "ISNA",
+      "egypt": "Egypt",
+      "umm_al_qura": "Umm al-Qura"
+    },
+    "hijriOffsetLabel": "Hijri Date Adjustment",
+    "hijriOffsetHint": "Adjust by -2 to +2 days to match local moon sighting.",
+    "showOptionalTitle": "Optional & Nafl Prayers",
+    "showOptionalDescription": "Show Tahajjud, Ishraq, Chasht, Awwabin, and Witr on Today",
     "comingNextSection": "Coming Next",
     "cityTitle": "City & Prayer Method",
     "cityDescription": "Offline prayer times & Hijri offset",
@@ -76,11 +189,126 @@
     "backupTitle": "Backup & Restore",
     "backupDescription": "JSON export/import on device"
   },
+  "amal": {
+    "countBadge": "{{done}}/{{total}}",
+    "progressOf": "{{value}} / {{target}}",
+    "editLabel": "Edit {{title}}",
+    "toggleLabel": "Toggle {{title}}",
+    "incrementLabel": "Increase {{title}}",
+    "decrementLabel": "Decrease {{title}}",
+    "emptyTitle": "No daily amals yet",
+    "emptyDescription": "Add a custom habit to start tracking your daily worship.",
+    "addButton": "Add Amal",
+    "categories": {
+      "quran": "Quran",
+      "zikr": "Zikr",
+      "charity": "Charity",
+      "fasting": "Fasting",
+      "sunnah": "Sunnah",
+      "custom": "Custom"
+    },
+    "types": {
+      "checkbox": "Yes / No",
+      "counter": "Counter Goal"
+    }
+  },
+  "reminders": {
+    "sectionTitle": "Reminders",
+    "cardTitle": "Daily Local Reminders",
+    "cardDescription": "Scheduled offline on your device. No internet needed.",
+    "permissionDenied": "Notifications are disabled. Please allow notifications in your device settings.",
+    "earlierLabel": "15 minutes earlier",
+    "laterLabel": "15 minutes later",
+    "stepMinutes": "{{count}}m",
+    "sendTest": "Send Test Reminder",
+    "testScheduled": "Test reminder will appear in 2 seconds.",
+    "testTitle": "Amal Tracker Reminder",
+    "testBody": "Local notifications are working smoothly on your device.",
+    "items": {
+      "morning_zikr": {
+        "title": "Morning Adhkar",
+        "body": "Take a calm moment for your morning zikr and duas."
+      },
+      "quran": {
+        "title": "Quran Recitation",
+        "body": "Read your daily portion of the Quran."
+      },
+      "evening_zikr": {
+        "title": "Evening Adhkar",
+        "body": "End the afternoon with evening remembrance and gratitude."
+      },
+      "muhasabah": {
+        "title": "Night Check-in",
+        "body": "Review today's Salah and amal before resting."
+      }
+    }
+  },
+  "privacy": {
+    "sectionTitle": "Privacy",
+    "title": "App Lock",
+    "description": "Require Face ID, fingerprint, or device lock on open",
+    "promptMessage": "Unlock Amal Tracker",
+    "cancelLabel": "Cancel",
+    "lockScreenTitle": "Amal Tracker is Locked",
+    "lockScreenDescription": "Authenticate to access your private worship logs.",
+    "unlockButton": "Unlock",
+    "unavailableNotice": "No biometric or device lock is configured on this device.",
+    "authFailedNotice": "Authentication was canceled or did not succeed."
+  },
+  "backup": {
+    "sectionTitle": "Backup & Data",
+    "cardTitle": "Offline JSON Backup",
+    "cardDescription": "Export your history to a JSON file or restore it on another device.",
+    "shareTitle": "Export Amal Tracker Backup",
+    "exportButton": "Export Backup (JSON)",
+    "importButton": "Restore from Backup",
+    "exportSuccess": "Backup file ready to save or share.",
+    "exportError": "Could not create backup file.",
+    "sharingUnavailable": "Sharing is not available on this device.",
+    "errorTooLarge": "Backup file exceeds the 5 MB safety limit.",
+    "errorUnsupportedVersion": "This backup version is not supported.",
+    "errorInvalidFormat": "This file is not a valid Amal Tracker backup.",
+    "errorReadFailed": "Could not read the selected file.",
+    "restoreConfirmTitle": "Restore this backup?",
+    "restoreConfirmSummary": "File: {{file}} · {{salah}} salah · {{amals}} amals · {{tasbih}} tasbih logs. Current data will be replaced.",
+    "restoreConfirmAction": "Restore",
+    "restoreSuccess": "Backup restored safely.",
+    "restoreError": "Restore failed. Your existing data was kept safe.",
+    "resetButton": "Reset All Data",
+    "resetConfirmTitle": "Reset all local data?",
+    "resetConfirmDescription": "All worship logs, custom amals, reminders, and settings will be cleared from this device.",
+    "resetConfirmAction": "Reset All",
+    "resetSuccess": "All local data has been reset to defaults.",
+    "resetError": "Could not reset local data.",
+    "cancel": "Cancel"
+  },
   "amalModal": {
     "title": "Add Amal",
-    "subtitle": "Modal Route Skeleton",
+    "editTitle": "Edit Amal",
+    "subtitle": "Create a daily habit stored offline",
+    "editSubtitle": "Update or archive this habit",
     "closeLabel": "Close modal",
-    "cardTitle": "Custom Amal Form",
-    "cardDescription": "React Hook Form + Zod validation and SQLite save, edit, and archive actions will be built here in Step {{step}}."
+    "titleLabel": "Amal Title",
+    "titlePlaceholder": "e.g. Surah Mulk before sleep",
+    "altTitleLabel": "Title in {{lang}} (Optional)",
+    "altTitlePlaceholder": "Optional translation",
+    "categoryLabel": "Category",
+    "typeLabel": "Tracking Type",
+    "targetLabel": "Daily Goal",
+    "targetPlaceholder": "e.g. 100",
+    "unitLabel": "Unit (Optional)",
+    "unitPlaceholder": "e.g. pages, times, mins",
+    "saveAdd": "Add to Daily List",
+    "saveEdit": "Save Changes",
+    "archiveButton": "Archive Amal",
+    "archiveConfirmTitle": "Archive this amal?",
+    "archiveConfirmDescription": "It will be removed from your daily list, while past stats stay safely saved.",
+    "archiveConfirmAction": "Archive",
+    "cancel": "Cancel",
+    "errors": {
+      "titleRequired": "Please enter an amal title.",
+      "targetInvalid": "Enter a whole number between {{min}} and {{max}}.",
+      "saveFailed": "Could not save this amal. Please try again."
+    }
   }
 }

@@ -17,20 +17,20 @@ This file is the **single source of truth** for any AI coding agent (Antigravity
 
 > **Status note:** Only packages listed as **Installed** exist today. Do **not** import Planned packages until they are installed in their respective roadmap step.
 
-- **Installed (Steps 1–5):**
+- **Installed (Steps 1–12 — Complete MVP):**
   - Expo SDK `~58.1.4` (`expo-router ~58.1.1`, `expo-status-bar ~58.0.6`, `expo-splash-screen ~58.0.15`, `expo-font ~58.0.12`, `expo-constants ~58.0.16`, `expo-device ~58.0.5`, `expo-image ~58.0.19`, `expo-linking ~58.0.17`, `expo-system-ui ~58.0.7`, `expo-web-browser ~58.1.0`, `expo-glass-effect ~58.0.6`, `expo-symbols ~58.0.5`, `@expo/ui ~58.2.0`)
   - React `19.3.0`, React Native `0.88.2`, TypeScript `~6.0.3` (`strict: true`)
   - Navigation/Animation primitives: `react-native-safe-area-context ~5.11.1`, `react-native-screens ~4.31.0`, `react-native-gesture-handler ~3.3.0`, `react-native-reanimated 4.7.1`, `react-native-worklets 0.13.3`
   - Styling & UI (Step 2): `nativewind ^4.2.7`, `tailwindcss ^3.4.19` (dev), `tailwindcss-animate ^1.0.7`, `class-variance-authority ^0.7.1`, `clsx ^2.1.1`, `tailwind-merge ^3.7.3`, `lucide-react-native ^1.94.0`, `react-native-svg 15.16.0`, `@rn-primitives/portal ^1.5.3`, `@rn-primitives/slot ^1.5.2`, `@rn-primitives/switch ^1.5.2`
   - i18n & Fonts (Step 4): `expo-localization`, `i18next`, `react-i18next`, `@expo-google-fonts/hind-siliguri`
   - Storage, State & Validation (Step 5): `expo-sqlite ~58.0.19`, `@react-native-async-storage/async-storage 2.2.0`, `zustand ^5.1.0`, `zod ^4.6.7`
+  - Prayer & Date (Step 6): `adhan 4.4.6`, `date-fns 4.4.0`
+  - Forms (Step 8): `react-hook-form`, `@hookform/resolvers` (Zod v4 compatible)
+  - Tasbih & Haptics (Step 9): `expo-haptics` (`react-native-svg 15.16.0` already installed)
+  - Notifications (Step 11): `expo-notifications 58.1.12` (local scheduled reminders only)
+  - Backup & Security (Step 12): `expo-file-system`, `expo-sharing`, `expo-document-picker`, `expo-local-authentication`
   - Linting: `eslint ^9.0.0`, `eslint-config-expo ~58.0.4`
-- **Planned (NOT yet installed — see [docs/ROADMAP.md](docs/ROADMAP.md)):**
-  - Prayer/Date (Step 6): `adhan`, `date-fns`
-  - Forms (Step 8): `react-hook-form` (`zod` already installed)
-  - Tasbih/Charts (Steps 9–10): `expo-haptics`, optional charting lib (`react-native-svg` already installed)
-  - Notifications (Step 11): `expo-notifications`
-  - Backup/Security (Step 12): `expo-file-system`, `expo-sharing`, `expo-document-picker`, optional `expo-local-authentication`
+- **All MVP dependencies are installed.** Phase 2 ideas (Qaza backlog, Ramadan mode, Quran Khatam planner, Muhasabah journal, Dua library, widgets) are optional future extensions.
 
 ## 3. Expo Rules (MANDATORY — Do Not Trust Training Data)
 

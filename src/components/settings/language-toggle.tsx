@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { AnimatedPressable } from '@/components/ui/animated-pressable';
 import { Text } from '@/components/ui/text';
 import { normalizeLanguage, type AppLanguage } from '@/i18n';
+import { syncReminderSchedules } from '@/lib/notifications';
 import { cn } from '@/lib/utils';
 import { useSettingsStore } from '@/store/use-settings-store';
 
@@ -18,7 +19,15 @@ const LANGUAGE_OPTIONS: {
 export function LanguageToggle() {
   const { t, i18n } = useTranslation();
   const setLanguage = useSettingsStore((state) => state.setLanguage);
+  const reminders = useSettingsStore((state) => state.settings.reminders);
   const currentLanguage = normalizeLanguage(i18n.language);
+
+  async function handleSelect(language: AppLanguage) {
+    await setLanguage(language);
+    if (reminders.some((item) => item.enabled)) {
+      await syncReminderSchedules(reminders, (key) => i18n.t(key, { lng: language }));
+    }
+  }
 
   return (
     <View
@@ -35,7 +44,7 @@ export function LanguageToggle() {
             accessibilityState={{ checked: selected }}
             accessibilityLabel={t(option.labelKey)}
             onPress={() => {
-              void setLanguage(option.code);
+              void handleSelect(option.code);
             }}
             className={cn(
               'min-h-touch flex-1 items-center justify-center rounded-pill border px-4 py-2',

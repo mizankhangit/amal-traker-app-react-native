@@ -1,12 +1,4 @@
-import {
-  Bell,
-  Database,
-  Download,
-  Globe,
-  MapPin,
-  Moon,
-  Sun,
-} from 'lucide-react-native';
+import { Database, Globe, Moon, Sun } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -14,10 +6,14 @@ import Animated from 'react-native-reanimated';
 import { ScreenContainer } from '@/components/layout/screen-container';
 import { ScreenHeader } from '@/components/layout/screen-header';
 import { Section, SectionHeader } from '@/components/layout/section';
+import { BackupDataCard } from '@/components/settings/backup-data-card';
 import { LanguageToggle } from '@/components/settings/language-toggle';
+import { PrayerSettingsCard } from '@/components/settings/prayer-settings-card';
+import { PrivacyLockCard } from '@/components/settings/privacy-lock-card';
+import { RemindersCard } from '@/components/settings/reminders-card';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
-import { Icon, type IconProps } from '@/components/ui/icon';
+import { Icon } from '@/components/ui/icon';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { useAppTheme } from '@/hooks/use-app-theme';
@@ -26,32 +22,6 @@ import { normalizeLanguage } from '@/i18n';
 import { formatNumber } from '@/lib/format';
 import { useAppDataStore } from '@/store/use-app-data-store';
 import { useSettingsStore } from '@/store/use-settings-store';
-
-interface PlannedRowProps {
-  icon: IconProps['as'];
-  title: string;
-  description: string;
-  step: string;
-}
-
-function PlannedSettingRow({ icon, title, description, step }: PlannedRowProps) {
-  return (
-    <View className="flex-row items-center justify-between gap-3 py-1">
-      <View className="flex-1 flex-row items-center gap-3">
-        <View className="h-10 w-10 items-center justify-center rounded-pill bg-muted">
-          <Icon as={icon} size="md" color="mutedForeground" />
-        </View>
-        <View className="flex-1 gap-0.5">
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </View>
-      </View>
-      <Badge variant="muted">
-        <Text>{step}</Text>
-      </Badge>
-    </View>
-  );
-}
 
 export default function SettingsScreen() {
   const { isDark, setColorScheme } = useAppTheme();
@@ -65,8 +35,11 @@ export default function SettingsScreen() {
   const enterHeader = useSectionEnter(0);
   const enterAppearance = useSectionEnter(1);
   const enterLanguage = useSectionEnter(2);
-  const enterStorage = useSectionEnter(3);
-  const enterUpcoming = useSectionEnter(4);
+  const enterPrayer = useSectionEnter(3);
+  const enterReminders = useSectionEnter(4);
+  const enterPrivacy = useSectionEnter(5);
+  const enterBackup = useSectionEnter(6);
+  const enterStorage = useSectionEnter(7);
 
   function handleThemeToggle(nextIsDark: boolean) {
     const nextTheme = nextIsDark ? 'dark' : 'light';
@@ -140,6 +113,34 @@ export default function SettingsScreen() {
         </Section>
       </Animated.View>
 
+      <Animated.View entering={enterPrayer}>
+        <Section>
+          <SectionHeader title={t('settings.prayerSection')} />
+          <PrayerSettingsCard />
+        </Section>
+      </Animated.View>
+
+      <Animated.View entering={enterReminders}>
+        <Section>
+          <SectionHeader title={t('reminders.sectionTitle')} />
+          <RemindersCard />
+        </Section>
+      </Animated.View>
+
+      <Animated.View entering={enterPrivacy}>
+        <Section>
+          <SectionHeader title={t('privacy.sectionTitle')} />
+          <PrivacyLockCard />
+        </Section>
+      </Animated.View>
+
+      <Animated.View entering={enterBackup}>
+        <Section>
+          <SectionHeader title={t('backup.sectionTitle')} />
+          <BackupDataCard />
+        </Section>
+      </Animated.View>
+
       <Animated.View entering={enterStorage}>
         <Section>
           <SectionHeader title={t('settings.storageSection')} />
@@ -165,34 +166,6 @@ export default function SettingsScreen() {
                 </Badge>
               ) : null}
             </View>
-          </Card>
-        </Section>
-      </Animated.View>
-
-      <Animated.View entering={enterUpcoming}>
-        <Section>
-          <SectionHeader title={t('settings.comingNextSection')} />
-          <Card className="gap-4">
-            <PlannedSettingRow
-              icon={MapPin}
-              title={t('settings.cityTitle')}
-              description={t('settings.cityDescription')}
-              step={t('common.stepBadge', { step: formatNumber(6, language) })}
-            />
-            <View className="h-px bg-border" />
-            <PlannedSettingRow
-              icon={Bell}
-              title={t('settings.remindersTitle')}
-              description={t('settings.remindersDescription')}
-              step={t('common.stepBadge', { step: formatNumber(11, language) })}
-            />
-            <View className="h-px bg-border" />
-            <PlannedSettingRow
-              icon={Download}
-              title={t('settings.backupTitle')}
-              description={t('settings.backupDescription')}
-              step={t('common.stepBadge', { step: formatNumber(12, language) })}
-            />
           </Card>
         </Section>
       </Animated.View>
